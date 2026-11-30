@@ -1,1339 +1,1659 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TheGiggle Store</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root{--g:#10A37F;--gd:#0d8c6d;--gl:#E8F8F3;--go:#F97316;--bg:#F5F5F0;--white:#fff;--text:#1A1A1A;--text2:#4A4A4A;--muted:#9CA3AF;--border:#E5E7EB;--r:16px;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;}
-.hidden{display:none!important;}
-.page{display:none;min-height:100vh;padding-bottom:80px;}
-.page.active{display:block;animation:fu .3s ease;}
-@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>शुभ विवाह निमंत्रण — चि. गौरव संग सौ.कां. शिखा (प्रगति)</title>
 
-/* NAV */
-.top-nav{background:var(--white);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:90;}
-.logo{display:flex;align-items:center;gap:10px;}
-.logo-icon{width:40px;height:40px;background:var(--g);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
-.logo-text{font-size:20px;font-weight:900;color:var(--g);}
-.logo-text span{color:var(--go);}
+  <!-- Tailwind CSS for clean responsive UI overlays -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-/* BOTTOM NAV */
-.bot-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--white);border-top:1px solid var(--border);display:flex;z-index:90;}
-.bot-nav.hidden{display:none!important;}
-.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0;cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);transition:.2s;}
-.bn-item.active{color:var(--g);}
-.bn-item i{font-size:20px;}
+  <!-- Authentic Hindi Devanagari & Royal Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
-/* CARDS */
-.card{background:var(--white);border-radius:var(--r);padding:18px;margin-bottom:12px;border:1px solid var(--border);}
+  <!-- Three.js & OrbitControls (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-/* BUTTONS */
-.btn{width:100%;padding:15px;border-radius:var(--r);border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:.2s;}
-.btn-g{background:var(--g);color:#fff;}
-.btn-g:hover{background:var(--gd);}
-.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--text);}
-.btn-outline:hover{border-color:var(--g);color:var(--g);}
-.btn-sm{width:auto;padding:9px 18px;font-size:14px;border-radius:10px;}
-
-/* INPUTS */
-.field{margin-bottom:14px;}
-.field label{display:block;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:6px;}
-.field input,.field textarea,.field select{width:100%;background:#F9F9F7;border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--text);outline:none;transition:.2s;}
-.field input:focus,.field textarea:focus{border-color:var(--g);}
-.field textarea{resize:vertical;min-height:80px;}
-.field .prefix{display:flex;gap:0;align-items:stretch;}
-.field .prefix-label{background:#F0F0EC;border:1.5px solid var(--border);border-right:none;border-radius:12px 0 0 12px;padding:13px 14px;font-weight:700;font-size:15px;color:var(--text2);}
-.field .prefix input{border-radius:0 12px 12px 0;}
-
-/* PROGRESS BAR */
-.prog-bar{height:5px;background:#E5E7EB;border-radius:3px;margin-bottom:24px;}
-.prog-fill{height:100%;background:var(--g);border-radius:3px;transition:.4s;}
-
-/* STEP HEADER */
-.step-hdr{padding:20px 18px 0;}
-.step-hdr h2{font-size:26px;font-weight:900;margin-bottom:6px;}
-.step-hdr p{font-size:14px;color:var(--muted);line-height:1.5;}
-
-/* PRODUCT ITEMS in catalogue */
-.prod-row{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-.prod-row.selected{border-color:var(--g);background:var(--gl);}
-.prod-thumb{width:56px;height:56px;background:#F0F0EC;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--g);text-align:center;line-height:1.3;flex-shrink:0;}
-.prod-info{flex:1;}
-.prod-info .name{font-size:15px;font-weight:700;}
-.prod-info .meta{font-size:12px;color:var(--muted);margin-top:1px;}
-.prod-add-btn{background:#F0F0EC;border:1.5px solid var(--border);border-radius:10px;padding:7px 14px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
-.prod-row.selected .prod-add-btn{background:var(--g);color:#fff;border-color:var(--g);}
-
-/* PRICE INPUT ROW */
-.price-row{display:flex;align-items:center;gap:10px;}
-.price-input-wrap{display:flex;align-items:center;background:#F0F0EC;border:1.5px solid var(--border);border-radius:10px;padding:6px 12px;gap:6px;}
-.price-input-wrap input{background:none;border:none;width:70px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:var(--text);outline:none;}
-.del-btn{background:#FEE2E2;border:none;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
-
-/* CATEGORY PILLS */
-.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;}
-.cat-pills::-webkit-scrollbar{display:none;}
-.cat-pill{flex-shrink:0;background:#F0F0EC;border:1.5px solid var(--border);border-radius:20px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s;}
-.cat-pill.active{background:var(--g);border-color:var(--g);color:#fff;}
-
-/* SEARCH */
-.search-wrap{position:relative;margin-bottom:14px;}
-.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);}
-.search-wrap input{width:100%;background:#F0F0EC;border:1.5px solid var(--border);border-radius:12px;padding:12px 16px 12px 40px;font-family:'Nunito',sans-serif;font-size:15px;outline:none;}
-.search-wrap input:focus{border-color:var(--g);}
-
-/* SHOP DASHBOARD */
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-.stat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px;}
-.stat-card .label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:8px;}
-.stat-card .val{font-size:28px;font-weight:900;}
-.stat-card .sub{font-size:12px;color:var(--muted);margin-top:2px;}
-
-/* MENU ROWS */
-.menu-row{background:var(--white);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;cursor:pointer;border:1px solid var(--border);transition:.2s;}
-.menu-row:hover{border-color:var(--g);}
-.menu-icon{width:44px;height:44px;background:var(--gl);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
-.menu-info{flex:1;}
-.menu-info .title{font-size:15px;font-weight:800;}
-.menu-info .sub{font-size:12px;color:var(--muted);margin-top:2px;}
-
-/* OPEN BADGE */
-.open-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gl);border:1px solid #A7F3D0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--g);}
-.open-dot{width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-
-/* CUSTOMER SHOP CARD */
-.shop-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px;cursor:pointer;transition:.2s;}
-.shop-card:hover{border-color:var(--g);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.08);}
-.shop-card.far{opacity:.55;filter:grayscale(.3);cursor:not-allowed;}
-.shop-card .sname{font-size:18px;font-weight:800;}
-.shop-card .saddr{font-size:13px;color:var(--muted);margin:3px 0 8px;}
-.shop-card .dist-row{display:flex;align-items:center;justify-content:space-between;}
-.dist-badge{background:#F0F0EC;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;}
-.far-badge{background:#FEE2E2;color:#DC2626;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;}
-
-/* CART FLOAT */
-.cart-float{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);width:calc(100% - 36px);max-width:444px;background:var(--g);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(16,163,127,.4);z-index:80;animation:slideUp .3s ease;}
-@keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
-.cart-float .cf-l{display:flex;align-items:center;gap:10px;}
-.cart-float .cf-badge{background:rgba(0,0,0,.2);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:800;color:#fff;}
-.cart-float .cf-txt{font-size:15px;font-weight:800;color:#fff;}
-.cart-float .cf-tot{font-size:16px;font-weight:900;color:#fff;}
-
-/* DRAWER */
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;backdrop-filter:blur(3px);}
-.drawer-overlay.open{display:flex;align-items:flex-end;justify-content:center;}
-.drawer{background:var(--white);width:100%;max-width:480px;border-radius:24px 24px 0 0;max-height:85vh;overflow-y:auto;padding:20px;}
-.drawer-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 18px;}
-
-/* QR */
-.qr-box{background:#fff;border-radius:12px;padding:16px;display:flex;justify-content:center;border:1.5px solid var(--border);margin:14px 0;}
-
-/* ORDER CARD */
-.order-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;}
-.order-card .oc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.order-card .oc-id{font-size:13px;font-weight:700;}
-.order-card .oc-time{font-size:11px;color:var(--muted);}
-.order-card .oc-items{font-size:13px;color:var(--text2);margin-bottom:10px;line-height:1.6;}
-.order-card .oc-foot{display:flex;justify-content:space-between;align-items:center;}
-.order-card .oc-total{font-size:18px;font-weight:900;color:var(--g);}
-
-/* TAGS */
-.tag-new{background:#DCFCE7;color:#166534;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;}
-
-/* TOAST */
-.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;z-index:999;display:none;white-space:nowrap;}
-
-/* TRIAL BANNER */
-.trial-banner{background:var(--gl);border:1px solid #A7F3D0;border-radius:14px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;}
-.trial-banner i{font-size:22px;color:var(--g);}
-.trial-banner .tb-title{font-size:14px;font-weight:800;color:var(--g);}
-.trial-banner .tb-sub{font-size:12px;color:var(--text2);margin-top:2px;}
-
-/* LANGUAGE SELECT CARDS */
-.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
-.lang-card{border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:.2s;text-align:center;}
-.lang-card.selected{border-color:var(--g);background:var(--gl);}
-.lang-card .lc-name{font-size:15px;font-weight:800;}
-.lang-card .lc-sub{font-size:12px;color:var(--muted);margin-top:3px;}
-.check-mark{color:var(--g);font-size:16px;margin-bottom:4px;display:none;}
-.lang-card.selected .check-mark{display:block;}
-
-/* SHOP PRODUCTS PAGE (customer view) */
-.sprod-row{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-.sprod-thumb{width:56px;height:56px;background:#F0F0EC;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--g);text-align:center;line-height:1.3;flex-shrink:0;}
-.sprod-info{flex:1;}
-.sprod-info .sn{font-size:15px;font-weight:700;}
-.sprod-info .sp{font-size:16px;font-weight:900;color:var(--g);margin-top:2px;}
-.qty-ctrl{display:flex;align-items:center;gap:8px;background:var(--gl);border:1.5px solid var(--g);border-radius:10px;padding:4px 8px;}
-.qty-ctrl button{background:none;border:none;font-size:18px;font-weight:900;cursor:pointer;color:var(--g);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
-.qty-ctrl span{font-size:15px;font-weight:800;min-width:20px;text-align:center;}
-.add-btn-cust{background:#F0F0EC;border:1.5px solid var(--border);border-radius:10px;padding:8px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
-
-/* CART ITEM */
-.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
-.ci:last-child{border-bottom:none;}
-.ci-info{flex:1;}
-.ci-name{font-size:14px;font-weight:700;}
-.ci-price{font-size:13px;color:var(--muted);}
-.ci-total{font-size:16px;font-weight:900;color:var(--text);}
-
-/* SHOP HEADER CUSTOMER */
-.shop-hdr{background:var(--white);border-bottom:1px solid var(--border);padding:16px 18px;}
-.shop-hdr .sh-name{font-size:22px;font-weight:900;}
-.shop-hdr .sh-addr{font-size:13px;color:var(--muted);margin-top:3px;}
-
-/* CUSTOM PRODUCT MODAL */
-.modal-ovl{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
-.modal-ovl.open{display:flex;}
-.modal-box{background:var(--white);border-radius:20px;padding:24px;width:100%;max-width:420px;}
-
-/* BACK BTN */
-.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--g);cursor:pointer;padding:0 18px 0;margin-bottom:2px;}
-
-/* BOTTOM ACTION BAR (catalogue) */
-.bot-action{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--g);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;z-index:80;}
-.bot-action .ba-left{color:#fff;font-size:13px;font-weight:700;}
-.bot-action .ba-btn{background:#fff;color:var(--g);border:none;border-radius:12px;padding:10px 20px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;}
-.bot-action .ba-btn:disabled{opacity:.5;cursor:not-allowed;}
-
-/* SHOP LINK BOX */
-.link-box{background:#F0F0EC;border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.link-box span{font-size:13px;color:var(--text2);word-break:break-all;flex:1;}
-.link-copy-btn{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-size:16px;}
-
-/* EMPTY STATE */
-.empty-state{text-align:center;padding:40px 20px;color:var(--muted);}
-.empty-state .es-icon{font-size:48px;margin-bottom:12px;}
-.empty-state p{font-size:15px;}
-
-/* ── BILL / CHECKOUT PAGE ── */
-.bill-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
-.bill-row:last-child{border-bottom:none;}
-.bill-row .br-name{font-size:14px;color:var(--text2);}
-.bill-row .br-qty{font-size:12px;color:var(--muted);margin-top:2px;}
-.bill-row .br-amt{font-size:15px;font-weight:800;}
-.bill-divider{height:1px;background:var(--border);margin:8px 0;}
-.bill-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;}
-.bill-total-row .bt-label{font-size:16px;font-weight:800;}
-.bill-total-row .bt-val{font-size:22px;font-weight:900;color:var(--g);}
-.bill-charge-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;}
-.bill-charge-row .bc-label{font-size:13px;color:var(--muted);}
-.bill-charge-row .bc-val{font-size:13px;font-weight:700;color:var(--text2);}
-.bill-charge-row.highlight .bc-label{color:var(--text2);font-weight:700;}
-.bill-charge-row.highlight .bc-val{color:var(--go);font-weight:800;}
-</style>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #3a1412 0%, #1d0908 65%, #110404 100%);
+      font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Hindi', serif;
+      user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    .royal-btn {
+      background: linear-gradient(135deg, #f7e4b2 0%, #d8b25c 50%, #b88b32 100%);
+      color: #2c0b09;
+      border: 1px solid #fff3cf;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .royal-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .royal-btn:active {
+      transform: scale(0.96);
+    }
+    .royal-btn-dark {
+      background: rgba(45, 14, 12, 0.85);
+      color: #f6e3b4;
+      border: 1px solid rgba(216, 178, 92, 0.55);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .royal-btn-dark:hover {
+      background: rgba(68, 20, 17, 0.92);
+    }
+    .royal-btn-dark:active {
+      transform: scale(0.96);
+    }
+    /* Custom Scrollbar for Full Text Reader Modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #efe6d2;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #8a6d3b;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="toast" id="toast"></div>
+  <!-- Loading Overlay while High-DPI Devanagari Textures Render -->
+  <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#1e0a09] text-[#f5e3b5] px-6 text-center transition-opacity duration-500">
+    <div class="w-14 h-14 border-4 border-[#d8b25c]/30 border-t-[#f5d57a] rounded-full animate-spin mb-4"></div>
+    <h2 class="text-xl sm:text-2xl font-bold tracking-wide text-[#f6dc99]">॥ श्री गणेशाय नमः ॥</h2>
+    <p class="text-sm sm:text-base text-[#e6cfa0]/90 mt-1">3D विवाह निमंत्रण पत्र तैयार हो रहा है...</p>
+  </div>
 
-<!-- ═══════════════════════════════════════════
-     PAGE: LANDING
-═══════════════════════════════════════════ -->
-<div class="page active" id="pg-landing">
-  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;">
-    <div style="font-size:56px;margin-bottom:16px;">🛍️</div>
-    <div style="font-size:36px;font-weight:900;color:var(--g);margin-bottom:4px;">TheGiggle</div>
-    <div style="font-size:20px;font-weight:700;color:var(--go);margin-bottom:8px;">Store</div>
-    <p style="font-size:15px;color:var(--muted);margin-bottom:36px;line-height:1.6;">Apni local dukaan online karo.<br>5km ke andar, instant delivery.</p>
-    <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;">
-      <button class="btn btn-g" onclick="goToShopOnboard()">🏪 Dukaan Register Karo</button>
-      <button class="btn btn-outline" onclick="goToCustomer()">🛒 Order Karo</button>
+  <!-- Top Header Badge -->
+  <header class="fixed top-0 left-0 right-0 z-20 pointer-events-none flex flex-col items-center pt-3 sm:pt-4 px-3">
+    <div class="pointer-events-auto bg-[#2a0c0a]/80 backdrop-blur-md border border-[#d8b25c]/45 rounded-full px-4 py-1.5 shadow-lg flex items-center gap-2.5">
+      <span class="text-[#f3cf7a] text-sm sm:text-base font-bold">॥ श्री गणेशाय नमः ॥</span>
+      <span class="text-[#d8b25c]/50">|</span>
+      <span class="text-[#f9edd2] text-xs sm:text-sm font-medium">शुक्रवार, 11 दिसम्बर 2026 • आगरा</span>
     </div>
-    <p style="margin-top:24px;font-size:12px;color:var(--muted);">📍 Sirf 5km ke andar ki dukaanein dikhegi</p>
-  </div>
-</div>
+    <p id="stage-hint" class="mt-2 text-[11px] sm:text-xs text-[#f6e3b4]/85 bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">
+      360° घुमाने के लिए ड्रैग करें • कार्ड खोलने के लिए टैप करें
+    </p>
+  </header>
 
-<!-- ═══════════════════════════════════════════
-     SHOP ONBOARDING — STEP 1: LANGUAGE
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-lang">
-  <div class="top-nav"><div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div></div>
-  <div class="prog-bar" style="margin:0;"><div class="prog-fill" style="width:25%"></div></div>
-  <div class="step-hdr">
-    <h2>Language vibe choose karo</h2>
-    <p style="margin-top:6px;margin-bottom:20px;">Buyers ko shop, cart aur order pages par yahi wording dikhegi.</p>
-  </div>
-  <div style="padding:0 18px;">
-    <div class="lang-grid">
-      <div class="lang-card selected" onclick="selectLang(this,'hinglish')" id="lang-hinglish">
-        <div class="check-mark">✓</div>
-        <div class="lc-name">Hinglish</div>
-        <div class="lc-sub">Hindi + English letters mix</div>
-      </div>
-      <div class="lang-card" onclick="selectLang(this,'english')" id="lang-english">
-        <div class="check-mark">✓</div>
-        <div class="lc-name">Straight English</div>
-        <div class="lc-sub">Neutral English only</div>
-      </div>
-      <div class="lang-card" onclick="selectLang(this,'tamil')" id="lang-tamil">
-        <div class="check-mark">✓</div>
-        <div class="lc-name">Tamizh · Roman</div>
-        <div class="lc-sub">Tamil words in ABC</div>
-      </div>
-      <div class="lang-card" onclick="selectLang(this,'telugu')" id="lang-telugu">
-        <div class="check-mark">✓</div>
-        <div class="lc-name">Telugu · Roman</div>
-        <div class="lc-sub">Telugu slang in Latin</div>
-      </div>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Bottom Interactive Controls -->
+  <footer class="fixed bottom-0 left-0 right-0 z-20 pb-3 sm:pb-5 px-3 flex flex-col items-center gap-2 pointer-events-none">
+    <!-- Stage Step Indicator Pills -->
+    <div class="pointer-events-auto flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-3 py-1 rounded-full border border-[#d8b25c]/30 text-[11px] text-[#f5e3b5]">
+      <button onclick="setCardStage(0)" id="pill-0" class="px-2 py-0.5 rounded-full bg-[#d8b25c] text-[#2a0c0a] font-bold transition">1. मुख्य कवर</button>
+      <span>→</span>
+      <button onclick="setCardStage(1)" id="pill-1" class="px-2 py-0.5 rounded-full hover:bg-white/10 transition">2. श्री निमंत्रण</button>
+      <span>→</span>
+      <button onclick="setCardStage(2)" id="pill-2" class="px-2 py-0.5 rounded-full hover:bg-white/10 transition">3. अंदर के पेज</button>
     </div>
-    <button class="btn btn-g" onclick="goStep('pg-wa')">Aage badho →</button>
-  </div>
-</div>
 
-<!-- ═══════════════════════════════════════════
-     STEP 2: WHATSAPP NUMBER
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-wa">
-  <div class="top-nav"><div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div></div>
-  <div class="prog-bar" style="margin:0;"><div class="prog-fill" style="width:50%"></div></div>
-  <div class="step-hdr">
-    <h2>WhatsApp number</h2>
-    <p style="margin-top:6px;margin-bottom:20px;">Orders jis WhatsApp par chahiye woh daalo (+91 preset).</p>
+    <!-- Main Action Buttons -->
+    <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-2xl">
+      <button id="btn-next-stage" onclick="cycleCardStage()" class="royal-btn px-4 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+        <span id="btn-next-icon">✨</span>
+        <span id="btn-next-text">कार्ड खोलें (Open Card)</span>
+      </button>
+
+      <button onclick="resetCameraView()" class="royal-btn-dark px-3.5 sm:px-4 py-2.5 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+        <span>🔄</span>
+        <span>360° रीसेट</span>
+      </button>
+
+      <button onclick="toggleReadModal(true)" class="royal-btn-dark px-3.5 sm:px-4 py-2.5 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+        <span>📖</span>
+        <span>स्पष्ट पढ़ें</span>
+      </button>
+
+      <button onclick="shareCard()" class="royal-btn-dark px-3.5 sm:px-4 py-2.5 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+        <span>📤</span>
+        <span>शेयर करें</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#f6e3b4] text-[#2c0b09] border border-[#8a6d3b] px-4 py-2 rounded-full shadow-2xl text-xs sm:text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+    लिंक कॉपी हो गया है!
   </div>
-  <div style="padding:0 18px;">
-    <div class="field">
-      <label>WhatsApp number</label>
-      <div class="prefix">
-        <div class="prefix-label">+91</div>
-        <input type="tel" id="waNum" placeholder="9876543210" maxlength="10">
+
+  <!-- Clean Full-Text Reader Modal (100% Exact Verbatim Content for Easy Reading) -->
+  <div id="read-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-[#f7f1e3] text-[#4c1614] border-2 border-[#8a6d3b] rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-[#4c1614] text-[#f6e3b4] px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-[#d8b25c]">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">॥ श्री गणेशाय नमः ॥ — संपूर्ण निमंत्रण विवरण</h3>
+          <p class="text-xs text-[#e6cfa0]">शुक्रवार, 11 दिसम्बर 2026 • फ्रेण्ड्स गार्डन, आगरा</p>
+        </div>
+        <button onclick="toggleReadModal(false)" class="bg-[#f6e3b4] text-[#4c1614] w-8 h-8 rounded-full font-bold flex items-center justify-center hover:scale-105 transition cursor-pointer">✕</button>
       </div>
-      <p style="font-size:12px;color:var(--muted);margin-top:6px;">Orders yahi WhatsApp pe aayenge</p>
-    </div>
-    <button class="btn btn-g" onclick="validateWA()">Aage badho →</button>
-    <div style="margin-top:10px;"><button class="btn btn-outline" onclick="goStep('pg-lang')">← Peeche</button></div>
-  </div>
-</div>
 
-<!-- ═══════════════════════════════════════════
-     STEP 3: SHOP BASICS
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-shopbasic">
-  <div class="top-nav"><div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div></div>
-  <div class="prog-bar" style="margin:0;"><div class="prog-fill" style="width:75%"></div></div>
-  <div class="step-hdr">
-    <h2>Shop ki basic baatein</h2>
-    <p style="margin-top:6px;margin-bottom:20px;">Bas ~30 sec.</p>
-  </div>
-  <div style="padding:0 18px;">
-    <div class="field"><label>Shop name</label><input type="text" id="shopNameInp" placeholder="e.g. Sharma General Store"></div>
-    <div class="field">
-      <label>Area / locality</label>
-      <input type="text" id="shopAreaInp" placeholder="e.g. Civil Lines, Agra">
-    </div>
-    <div class="field"><label>Pincode</label><input type="number" id="shopPinInp" placeholder="e.g. 282001" maxlength="6"></div>
-    <div class="field">
-      <label>📸 Shop photo <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
-      <div style="border:2px dashed var(--border);border-radius:14px;padding:28px;text-align:center;cursor:pointer;" onclick="document.getElementById('shopPhotoInp').click()">
-        <div id="shopPhotoPreview" style="font-size:32px;color:var(--muted);">📷</div>
-        <p style="font-size:13px;color:var(--muted);margin-top:6px;">Photo lagao ya skip karo.</p>
-        <input type="file" id="shopPhotoInp" accept="image/*" style="display:none" onchange="previewShopPhoto(this)">
-      </div>
-    </div>
-    <button class="btn btn-g" onclick="saveShopBasic()">📍 Location Save karo aur Register karo</button>
-    <div style="margin-top:10px;"><button class="btn btn-outline" onclick="goStep('pg-wa')">← Peeche</button></div>
-  </div>
-</div>
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-6 text-sm sm:text-base leading-relaxed">
 
-<!-- ═══════════════════════════════════════════
-     STEP 4: CATALOGUE PRODUCT SELECTION
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-catalogue">
-  <div class="top-nav"><div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div></div>
-  <div class="prog-bar" style="margin:0;"><div class="prog-fill" style="width:90%"></div></div>
-  <div class="step-hdr">
-    <h2>Apne products chuno</h2>
-    <p style="margin-top:6px;margin-bottom:14px;">Catalogue tap karo, price set karo — minimum 5 items.</p>
-  </div>
-  <div style="padding:0 18px;">
-    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="catSearch" placeholder="Atta, dal, biscuit search..." oninput="filterCatalogue()"></div>
-    <div class="cat-pills" id="catPills"></div>
-    <div id="catList" style="padding-bottom:80px;"></div>
-  </div>
-  <div class="bot-action" id="catBotBar">
-    <div class="ba-left"><span id="catSelCount">0</span> / 5... <br><span style="font-size:11px;font-weight:400;">Aur <span id="catRemaining">5</span> chuno</span></div>
-    <button class="ba-btn" id="shopLockBtn" onclick="lockShop()" disabled>Shop lock karo →</button>
-  </div>
-</div>
+        <!-- Section 1: Inner Cover Details -->
+        <div class="bg-[#efe6d2] border border-[#8a6d3b]/50 rounded-xl p-4">
+          <div class="text-center border-b border-[#8a6d3b]/30 pb-3 mb-3">
+            <p class="text-xs font-bold text-[#6e5326]">सिकरवार परिवार आपका हार्दिक स्वागत करता है</p>
+            <h4 class="text-xl font-extrabold text-[#5c1916] mt-1">श्री निमंत्रण • शुभ विवाह (GS)</h4>
+            <p class="text-lg font-bold text-[#5c1916] mt-1">गौरव संग शिखा (प्रगति)</p>
+            <p class="font-semibold text-[#6e5326]">प्रीतिभोज : शुक्रवार, 11 दिसम्बर 2026</p>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p><span class="font-bold">सस्नेह निमंत्रक :</span> ठा. गजसिंह सिकरवार, वीरेन्द्र सिंह सिकरवार (बसिगवां बुजुर्ग वाले)</p>
+            <p><span class="font-bold">नि. :</span> म.नं.3, मनु विहार, देहतोरा, आगरा</p>
+            <p><span class="font-bold">मो. :</span> 8866514228, 7310732194, 9897638023</p>
+          </div>
+        </div>
 
-<!-- ═══════════════════════════════════════════
-     SHOP DASHBOARD
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-shop-home">
-  <div class="top-nav">
-    <div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div>
-    <button onclick="logout()" style="background:none;border:none;font-size:13px;font-weight:700;color:#EF4444;cursor:pointer;">Logout</button>
-  </div>
-  <div style="padding:18px 18px 0;">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
-      <div>
-        <h2 style="font-size:26px;font-weight:900;" id="dashShopName">My Shop</h2>
-        <div style="margin-top:6px;display:flex;align-items:center;gap:10px;">
-          <div class="open-badge"><span class="open-dot"></span> Open now</div>
-          <span style="font-size:13px;color:var(--muted);" id="dashProdCount">0 products</span>
+        <!-- Section 2: Manglik Karyakram -->
+        <div class="bg-[#efe6d2] border border-[#8a6d3b]/50 rounded-xl p-4">
+          <div class="text-center mb-3">
+            <p class="text-xs font-bold text-[#6e5326]">!! श्री गणेशाय नमः !!</p>
+            <p class="text-xs sm:text-sm italic text-[#5c1916] mt-1">
+              ॥ रिद्धि सिद्धि गणेशजी, सियासहित रघुराज ।<br/>
+              उमा सहित शिव आइये, पूरण हो सब काजा ॥
+            </p>
+            <h4 class="text-xl font-extrabold text-[#5c1916] mt-2 underline decoration-[#8a6d3b]">माँगलिक कार्यक्रम</h4>
+          </div>
+          <div class="space-y-2 text-xs sm:text-sm font-semibold">
+            <div class="flex justify-between border-b border-dashed border-[#8a6d3b]/40 pb-1">
+              <span>लग्न एवं टीका</span>
+              <span>शुक्रवार, 11 दिसम्बर 2026</span>
+              <span>दोपहर</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed border-[#8a6d3b]/40 pb-1">
+              <span>प्रीतिभोज</span>
+              <span>शुक्रवार, 11 दिसम्बर 2026</span>
+              <span>सायं 04 बजे से</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed border-[#8a6d3b]/40 pb-1">
+              <span>बारात प्रस्थान</span>
+              <span>शुक्रवार, 11 दिसम्बर 2026</span>
+              <span>सायं 06 बजे</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed border-[#8a6d3b]/40 pb-1">
+              <span>वधू आगमन</span>
+              <span>शनिवार, 12 दिसम्बर 2026</span>
+              <span>प्रातः बेला</span>
+            </div>
+          </div>
+          <div class="mt-4 text-center bg-[#f7f1e3] border border-[#8a6d3b] rounded-lg p-3">
+            <p class="text-xs font-bold text-[#6e5326]">विवाह एवं प्रीतिभोज स्थल :</p>
+            <p class="text-base sm:text-lg font-extrabold text-[#5c1916]">फ्रेण्ड्स गार्डन</p>
+            <p class="font-semibold">बोदला रोड, कलवारी चौराहा, आगरा</p>
+          </div>
+          <div class="mt-3 text-center text-xs sm:text-sm">
+            <p class="font-bold text-[#6e5326]">: बाल आकांक्षा :</p>
+            <p>सर्दी की ऋतु है मौसम खुशगवार है, हमारे भैया जी की शादी में आपका इन्तजार है..</p>
+            <p class="font-bold">नव्या, चंचल, रिया</p>
+          </div>
+          <div class="mt-3 text-xs space-y-1 border-t border-[#8a6d3b]/30 pt-2">
+            <p><span class="font-bold">नोट:-</span> बारात हमारे निवास स्थान से सायं 06 बजे फ्रेण्ड्स गार्डन, कलवारी चौराहा, आगरा के लिये प्रस्थान करेगी।</p>
+            <p><span class="font-bold">नोट:-</span> कृपया इस मंगल पत्रिका को ही व्यक्तिगत बुलावे की मान्यता प्रदान करें।</p>
+          </div>
+        </div>
+
+        <!-- Section 3: Parinayotsav Main Invitation -->
+        <div class="bg-[#efe6d2] border border-[#8a6d3b]/50 rounded-xl p-4">
+          <div class="text-center mb-3">
+            <p class="text-xs font-bold text-[#6e5326]">!! श्री गणेशाय नमः !!</p>
+            <p class="text-xs sm:text-sm italic text-[#5c1916] mt-1">
+              वक्रतुण्ड महाकायः सूर्य कोटि समप्रभः ।<br/>
+              निर्विघ्नं कुरुमे देवः सर्वः कार्येषु सर्वदाः ॥
+            </p>
+            <p class="mt-2 font-semibold">स्नेही स्वजन, परमपिता परमात्मा की असीम अनुकम्पा एवं पूर्वजों के आशीर्वाद से</p>
+          </div>
+
+          <div class="text-center space-y-2 my-3 bg-[#f7f1e3] p-3 rounded-lg border border-[#8a6d3b]/40">
+            <div>
+              <h4 class="text-xl font-extrabold text-[#5c1916]">चि. गौरव</h4>
+              <p class="text-xs sm:text-sm">सुपौत्र : ठा. श्री गज सिंह सिकरवार</p>
+              <p class="text-xs sm:text-sm">सुपुत्र : स्व. श्री दिनेश सिंह सिकरवार</p>
+              <p class="text-xs sm:text-sm">निवासी : म.नं.3, मनु विहार, देहतोरा, आगरा</p>
+            </div>
+            <div class="inline-block px-3 py-0.5 bg-[#5c1916] text-[#f6e3b4] rounded-full text-xs font-bold">संग</div>
+            <div>
+              <h4 class="text-xl font-extrabold text-[#5c1916]">सौ.कां. शिखा (प्रगति)</h4>
+              <p class="text-xs sm:text-sm">सुपौत्री : स्व. ठा. श्री नरेन्द्र सिंह तोमर</p>
+              <p class="text-xs sm:text-sm">सुपुत्री : ठा. श्री सत्यपाल सिंह तोमर</p>
+              <p class="text-xs sm:text-sm">निवासी : श्यामपुर, अम्बाह (मुरैना)</p>
+            </div>
+            <p class="font-extrabold text-[#5c1916] pt-1">!! के मंगल परिणयोत्सव !!</p>
+            <p class="text-xs sm:text-sm">की मधुर बेला के पावन अवसर पर पधार कर वर-वधू को अपना आशीर्वाद प्रदान कर हमें अनुग्रहीत करें।</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-[#f7f1e3]/70 p-2.5 rounded-lg border border-[#8a6d3b]/30">
+              <p class="font-bold text-[#5c1916] mb-1">ननिहाल पक्ष :</p>
+              <p>श्रीमती विमला देवी परमार, हेमलता-मुकेश सिंह परमार, गुडिया-धीरेन्द्र सिंह परमार (ठेकेदार), नीरज-सतेन्द्र सिंह परमार, नीशू-सोनवीर सिंह परमार, कान्हा परमार</p>
+            </div>
+            <div class="bg-[#f7f1e3]/70 p-2.5 rounded-lg border border-[#8a6d3b]/30">
+              <p class="font-bold text-[#5c1916] mb-1">स्वागतोत्सुक :</p>
+              <p>गायत्री देवी-शिव सिंह चौहान, रचना देवी-सत्यपाल सिंह तोमर</p>
+              <p class="font-bold text-[#5c1916] mt-2 mb-1">विनीत :</p>
+              <p>ठा. भरत सिंह, ठा. बनवारी सिंह, डॉ. रनवीर सिंह (R.S. Hospital), डॉ. अशोक सिंह, ठा. संजय सिंह, वीरेन्द्र सिंह, धर्मेन्द्र सिंह</p>
+            </div>
+            <div class="sm:col-span-2 bg-[#f7f1e3]/70 p-2.5 rounded-lg border border-[#8a6d3b]/30">
+              <p class="font-bold text-[#5c1916] mb-1">दर्शनाभिलाषी :</p>
+              <p>डॉ. अंकित सिंह, सोनू सिंह, मौसम, धीरज, शिवम, सौरव, मोन्टी, गोल्डी, सचिन, अजय, विजय, आनन्द, नैतिक, आरव, अभिमन्यु एवं समस्त सिकरवार परिवार</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="trial-banner" id="trialBanner"><i class="fas fa-clock"></i><div><div class="tb-title" id="trialTitle">TheGiggle Store — Live!</div><div class="tb-sub" id="trialSub">Aaj ka order yahi dikhega</div></div></div>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="label"><i class="fas fa-box"></i> Aaj ke orders</div><div class="val" id="dashOrders">0</div><div class="sub">Kal: 0</div></div>
-      <div class="stat-card"><div class="label"><i class="fas fa-comment"></i> Aaj ki sale</div><div class="val" id="dashSale">₹0</div><div class="sub">Subtotal</div></div>
-    </div>
-    <div class="menu-row" onclick="showBotTab('tab-link')"><div class="menu-icon">🔗</div><div class="menu-info"><div class="title">Shop link & QR</div><div class="sub" id="dashLinkPreview">Link / QR yahi se share karo</div></div><span style="color:var(--muted);">›</span></div>
-    <div class="menu-row" onclick="showBotTab('tab-products')"><div class="menu-icon">📦</div><div class="menu-info"><div class="title">Products</div><div class="sub">Price · photo · stock toggle.</div></div><span style="color:var(--muted);">›</span></div>
-    <div class="menu-row" onclick="showBotTab('tab-shop')"><div class="menu-icon">🏪</div><div class="menu-info"><div class="title">Shop settings</div><div class="sub">Name · location · WhatsApp.</div></div><span style="color:var(--muted);">›</span></div>
-    <h3 style="font-size:17px;font-weight:800;margin:16px 0 10px;">Aaj ka order list</h3>
-    <div id="dashOrderList"><div class="empty-state"><div class="es-icon">📭</div><p>Aaj abhi koi order nahi aaya.</p></div></div>
-  </div>
-  <div class="bot-nav" id="shopBotNav">
-    <div class="bn-item active" id="tab-home" onclick="showBotTab('tab-home')"><i class="fas fa-home"></i>Home</div>
-    <div class="bn-item" id="tab-products" onclick="showBotTab('tab-products')"><i class="fas fa-box"></i>Products</div>
-    <div class="bn-item" id="tab-shop" onclick="showBotTab('tab-shop')"><i class="fas fa-store"></i>Shop</div>
-    <div class="bn-item" id="tab-link" onclick="showBotTab('tab-link')"><i class="fas fa-link"></i>Link</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     SHOP TAB: PRODUCTS
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-shop-products">
-  <div class="top-nav">
-    <div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div>
-  </div>
-  <div style="padding:18px;">
-    <h2 style="font-size:24px;font-weight:900;">Products</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px;" id="prodSubtitle">Tap = edit vibes</p>
-    <div style="display:flex;gap:10px;margin:14px 0;">
-      <button class="btn btn-outline btn-sm" onclick="openCustomModal()">+ Custom</button>
-      <button class="btn btn-g btn-sm" onclick="openAddCatalogue()">+ Catalogue</button>
-    </div>
-    <div id="shopProdList"></div>
-  </div>
-  <div class="bot-nav" id="shopBotNav2">
-    <div class="bn-item" id="tab-home2" onclick="showBotTab('tab-home')"><i class="fas fa-home"></i>Home</div>
-    <div class="bn-item active" id="tab-products2" onclick="showBotTab('tab-products')"><i class="fas fa-box"></i>Products</div>
-    <div class="bn-item" id="tab-shop2" onclick="showBotTab('tab-shop')"><i class="fas fa-store"></i>Shop</div>
-    <div class="bn-item" id="tab-link2" onclick="showBotTab('tab-link')"><i class="fas fa-link"></i>Link</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     SHOP TAB: SETTINGS
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-shop-settings">
-  <div class="top-nav">
-    <div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div>
-  </div>
-  <div style="padding:18px;">
-    <h2 style="font-size:24px;font-weight:900;">Shop settings</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:20px;">Sab edit karke Save dabana.</p>
-    <div style="font-size:15px;font-weight:800;color:var(--text2);margin-bottom:12px;">Shop identity</div>
-    <div class="field"><label>Shop name</label><input type="text" id="sShopName" placeholder="Sharma Kirana"></div>
-    <div class="field">
-      <label>WhatsApp (orders)</label>
-      <div class="prefix"><div class="prefix-label">+91</div><input type="tel" id="sWaNum" placeholder="9876543210" maxlength="10"></div>
-    </div>
-    <div class="field"><label>Area</label><input type="text" id="sArea" placeholder="Civil Lines, Agra"></div>
-    <div class="field"><label>Pincode</label><input type="number" id="sPin" placeholder="282001"></div>
-    <button class="btn btn-g" onclick="saveSettings()">Shop settings Save karo</button>
-  </div>
-  <div class="bot-nav">
-    <div class="bn-item" onclick="showBotTab('tab-home')"><i class="fas fa-home"></i>Home</div>
-    <div class="bn-item" onclick="showBotTab('tab-products')"><i class="fas fa-box"></i>Products</div>
-    <div class="bn-item active"><i class="fas fa-store"></i>Shop</div>
-    <div class="bn-item" onclick="showBotTab('tab-link')"><i class="fas fa-link"></i>Link</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     SHOP TAB: LINK & QR
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-shop-link">
-  <div class="top-nav">
-    <div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div>
-  </div>
-  <div style="padding:18px;text-align:center;">
-    <div style="font-size:48px;margin-bottom:10px;">🏪</div>
-    <h2 style="font-size:24px;font-weight:900;">Shop link & QR</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:20px;">Link / QR yahi se forward karte ho.</p>
-    <div class="card" style="text-align:left;">
-      <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">Shop link</div>
-      <div class="link-box"><span id="shopLinkDisplay">—</span><button class="link-copy-btn" onclick="copyShopLink()">📋</button></div>
-    </div>
-    <div class="card">
-      <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;">QR code</div>
-      <div class="qr-box"><div id="qrDiv"></div></div>
-      <div style="font-weight:800;font-size:16px;margin-bottom:14px;" id="qrShopLabel">—</div>
-      <div style="display:flex;gap:10px;">
-        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="downloadQR()">⬇️ Download</button>
-        <button class="btn btn-outline btn-sm" style="flex:1;" onclick="printQR()">🖨️ Print</button>
-      </div>
-    </div>
-    <button class="btn btn-g" onclick="shareWA()" style="margin-bottom:10px;">
-      <i class="fab fa-whatsapp"></i> Share on WhatsApp
-    </button>
-    <button class="btn btn-outline" onclick="copyShopLink()">Copy link</button>
-  </div>
-  <div class="bot-nav">
-    <div class="bn-item" onclick="showBotTab('tab-home')"><i class="fas fa-home"></i>Home</div>
-    <div class="bn-item" onclick="showBotTab('tab-products')"><i class="fas fa-box"></i>Products</div>
-    <div class="bn-item" onclick="showBotTab('tab-shop')"><i class="fas fa-store"></i>Shop</div>
-    <div class="bn-item active"><i class="fas fa-link"></i>Link</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     CUSTOMER HOME — 5KM SHOPS
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-cust-home">
-  <div class="top-nav">
-    <div class="logo"><div class="logo-icon">🛍️</div><div class="logo-text">TheGiggle<span>Store</span></div></div>
-    <button onclick="goPage('pg-landing')" style="background:none;border:none;font-size:13px;font-weight:700;color:#EF4444;cursor:pointer;">← Back</button>
-  </div>
-  <div style="padding:18px 18px 0;">
-    <h2 style="font-size:22px;font-weight:900;">Aas-paas ki dukaanein</h2>
-    <p style="font-size:13px;color:var(--muted);margin-top:4px;" id="custLocStatus">📍 Location fetch ho rahi hai...</p>
-    <div style="margin-top:14px;" id="shopsList"><div class="empty-state"><div class="es-icon" style="font-size:32px;">⏳</div><p>Dukaanein dhundh rahe hain...</p></div></div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     CUSTOMER: SHOP PRODUCTS
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-cust-shop">
-  <div style="background:var(--white);border-bottom:1px solid var(--border);padding:14px 18px;position:sticky;top:0;z-index:90;display:flex;justify-content:space-between;align-items:center;">
-    <div class="back-btn" style="padding:0;" onclick="goPage('pg-cust-home')"><i class="fas fa-arrow-left"></i> Dukaanein</div>
-    <div onclick="openCartDrawer()" style="cursor:pointer;position:relative;">🛍️ <span id="cartCount" style="background:var(--go);color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;font-weight:800;position:absolute;top:-6px;right:-6px;">0</span></div>
-  </div>
-  <div class="shop-hdr">
-    <div class="sh-name" id="custShopName">—</div>
-    <div class="sh-addr" id="custShopAddr">—</div>
-  </div>
-  <div style="padding:14px 18px;">
-    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="custSearch" placeholder="Search products..." oninput="filterCustProds()"></div>
-    <div id="custProdList" style="padding-bottom:120px;"></div>
-  </div>
-  <!-- Cart float -->
-  <div class="cart-float hidden" id="cartFloat" onclick="openCartDrawer()">
-    <div class="cf-l"><div class="cf-badge" id="cfBadge">0</div><div class="cf-txt">Cart dekho</div></div>
-    <div class="cf-tot" id="cfTotal">₹0</div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     SUBSCRIPTION EXPIRED PAGE
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-expired">
-  <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;">
-    <div style="font-size:56px;margin-bottom:16px;">⏳</div>
-    <h2 style="font-size:26px;font-weight:900;color:#EF4444;margin-bottom:8px;">Free Trial Khatam!</h2>
-    <p style="font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.7;">Aapka 1 mahine ka free trial khatam ho gaya.<br>Shop active rakhne ke liye <strong style="color:var(--text);">₹299/month</strong> ka subscription lo.</p>
-    <div style="width:100%;max-width:340px;background:var(--white);border:2px solid var(--g);border-radius:20px;padding:22px;margin-bottom:24px;">
-      <div style="font-size:13px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Monthly Plan</div>
-      <div style="font-size:42px;font-weight:900;color:var(--text);margin-bottom:4px;">₹299<span style="font-size:16px;font-weight:600;color:var(--muted);">/month</span></div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:18px;">Unlimited orders · Shop link & QR · All features</div>
-      <div style="border-top:1px solid var(--border);padding-top:14px;text-align:left;">
-        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;">UPI se payment karo 👇</div>
-        <div style="background:#F0F0EC;border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span style="font-size:14px;font-weight:800;color:var(--text);">9193738863@ybl</span>
-          <button onclick="copyUPI()" style="background:var(--g);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Copy</button>
-        </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Payment ke baad WhatsApp karo confirmation ke liye.</p>
-      </div>
-    </div>
-    <div style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;">
-      <button class="btn btn-g" onclick="paymentDoneWA()">💬 Payment ho gaya — WhatsApp karo</button>
-      <button class="btn btn-outline" onclick="logout()">← Logout</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     CART DRAWER  (now shows "Bill dekho" button)
-═══════════════════════════════════════════ -->
-<div class="drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()">
-  <div class="drawer" onclick="event.stopPropagation()">
-    <div class="drawer-handle"></div>
-    <h3 style="font-size:20px;font-weight:900;margin-bottom:16px;">🛍️ Tumhara Cart</h3>
-    <div id="cartItemsList"></div>
-    <div id="cartFooter" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--border);margin-top:8px;">
-        <span style="font-size:15px;color:var(--muted);">Items subtotal</span>
-        <span style="font-size:24px;font-weight:900;" id="cartTotalAmt">₹0</span>
-      </div>
-      <!-- ── CHANGED: was "WhatsApp pe Order karo", now goes to checkout/bill page ── -->
-      <button class="btn btn-g" onclick="goToCheckout()">🧾 Bill dekho aur Order karo</button>
-    </div>
-    <div id="cartEmpty" class="empty-state"><div class="es-icon">🛒</div><p>Cart khaali hai. Products add karo!</p></div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     NEW: CHECKOUT / BILL PAGE
-═══════════════════════════════════════════ -->
-<div class="page" id="pg-checkout">
-  <div style="background:var(--white);border-bottom:1px solid var(--border);padding:14px 18px;position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:12px;">
-    <div class="back-btn" style="padding:0;" onclick="backToCart()"><i class="fas fa-arrow-left"></i> Cart</div>
-    <span style="font-size:17px;font-weight:900;">Bill & Order</span>
   </div>
 
-  <div style="padding:16px 18px;padding-bottom:100px;">
-
-    <!-- ITEMIZED BILL CARD -->
-    <div class="card" style="margin-bottom:14px;">
-      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">📦 Order Summary</div>
-      <div id="billItemsList"></div>
-
-      <!-- Charges breakdown -->
-      <div class="bill-divider"></div>
-      <div class="bill-charge-row">
-        <span class="bc-label">Items subtotal</span>
-        <span class="bc-val" id="billSubtotal">₹0</span>
-      </div>
-      <div class="bill-charge-row highlight">
-        <span class="bc-label">GST (18%)</span>
-        <span class="bc-val" id="billGst">₹0</span>
-      </div>
-      <div class="bill-charge-row highlight">
-        <span class="bc-label">Handling charge</span>
-        <span class="bc-val" id="billHandling">₹3</span>
-      </div>
-      <div class="bill-divider"></div>
-      <div class="bill-total-row">
-        <span class="bt-label">Total payable</span>
-        <span class="bt-val" id="billGrandTotal">₹0</span>
-      </div>
-    </div>
-
-    <!-- CUSTOMER DETAILS CARD -->
-    <div class="card">
-      <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px;">👤 Delivery Details</div>
-      <div class="field">
-        <label>Aapka naam (Name) *</label>
-        <input type="text" id="custName" placeholder="e.g. Ramesh Kumar">
-      </div>
-      <div class="field">
-        <label>Phone number *</label>
-        <div class="prefix">
-          <div class="prefix-label">+91</div>
-          <input type="tel" id="custPhone" placeholder="9876543210" maxlength="10">
-        </div>
-      </div>
-      <div class="field">
-        <label>Delivery address *</label>
-        <textarea id="custAddress" placeholder="Ghar ka pura address daalo — mohalla, gali, landmark..."></textarea>
-      </div>
-    </div>
-
-    <!-- PLACE ORDER BUTTON -->
-    <button class="btn btn-g" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:calc(100% - 36px);max-width:444px;margin-bottom:18px;border-radius:16px;box-shadow:0 6px 24px rgba(16,163,127,.4);" onclick="placeOrder()">
-      <i class="fab fa-whatsapp"></i> WhatsApp pe Order karo
-    </button>
-  </div>
-</div>
-
-<!-- CUSTOM PRODUCT MODAL -->
-<div class="modal-ovl" id="customModal">
-  <div class="modal-box">
-    <h3 style="font-size:20px;font-weight:900;margin-bottom:18px;">+ Custom Product</h3>
-    <div class="field"><label>Product name</label><input type="text" id="cpName" placeholder="e.g. Tata Salt 1kg"></div>
-    <div class="field"><label>Category</label>
-      <select id="cpCat">
-        <option value="staples">Staples</option><option value="dal">Dal</option><option value="rice">Rice</option>
-        <option value="snacks">Snacks</option><option value="dairy">Dairy</option><option value="beverages">Beverages</option>
-        <option value="personal">Personal Care</option><option value="cleaning">Cleaning</option><option value="other">Other</option>
-      </select>
-    </div>
-    <div class="field"><label>Price (₹)</label><input type="number" id="cpPrice" placeholder="0"></div>
-    <div style="display:flex;gap:10px;">
-      <button class="btn btn-outline" onclick="closeCustomModal()">Cancel</button>
-      <button class="btn btn-g" onclick="addCustomProd()">Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- ADD CATALOGUE DRAWER (from shop products tab) -->
-<div class="drawer-overlay" id="addCatOverlay" onclick="closeAddCatalogue()">
-  <div class="drawer" onclick="event.stopPropagation()" style="max-height:90vh;">
-    <div class="drawer-handle"></div>
-    <h3 style="font-size:20px;font-weight:900;margin-bottom:4px;">Catalogue se add karo</h3>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Select karo aur price set karo</p>
-    <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="addCatSearch" placeholder="Search..." oninput="filterAddCat()"></div>
-    <div id="addCatList" style="max-height:55vh;overflow-y:auto;"></div>
-    <button class="btn btn-g" style="margin-top:14px;" onclick="saveFromDrawerCat()">Add karo</button>
-  </div>
-</div>
-
-<script>
-// ══════════════════════════════════
-//  CATALOGUE DATA (50+ kirana items)
-// ══════════════════════════════════
-const CATALOGUE = [
-  {id:'c1',name:'Tata Salt 1kg',brand:'Tata',cat:'staples',unit:'packet',emoji:'🧂'},
-  {id:'c2',name:'Aashirvaad Atta 5kg',brand:'ITC',cat:'atta',unit:'packet',emoji:'🌾'},
-  {id:'c3',name:'Aashirvaad Atta 10kg',brand:'ITC',cat:'atta',unit:'packet',emoji:'🌾'},
-  {id:'c4',name:'Pillsbury Atta 5kg',brand:'Pillsbury',cat:'atta',unit:'packet',emoji:'🌾'},
-  {id:'c5',name:'India Gate Basmati Rice 5kg',brand:'India Gate',cat:'rice',unit:'packet',emoji:'🍚'},
-  {id:'c6',name:'Idli Rice 1kg',brand:'Local',cat:'rice',unit:'packet',emoji:'🍚'},
-  {id:'c7',name:'Toor Dal 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c8',name:'Chana Dal 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c9',name:'Whole Urad 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c10',name:'Whole Moong 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c11',name:'Black Chana 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c12',name:'Kabuli Chana 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c13',name:'Whole Urad 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-  {id:'c14',name:'Fortune Sunflower Oil 1L',brand:'Fortune',cat:'oil',unit:'packet',emoji:'🫙'},
-  {id:'c15',name:'Fortune Sunflower Oil 5L',brand:'Fortune',cat:'oil',unit:'packet',emoji:'🫙'},
-  {id:'c16',name:'Amul Ghee 500g',brand:'Amul',cat:'oil',unit:'packet',emoji:'🫙'},
-  {id:'c17',name:'Amul Ghee 1kg',brand:'Amul',cat:'oil',unit:'packet',emoji:'🫙'},
-  {id:'c18',name:'Amul Full Cream Milk 1L',brand:'Amul',cat:'dairy',unit:'packet',emoji:'🥛'},
-  {id:'c19',name:'Amul Butter 100g',brand:'Amul',cat:'dairy',unit:'packet',emoji:'🧈'},
-  {id:'c20',name:'Amul Dahi 400g',brand:'Amul',cat:'dairy',unit:'packet',emoji:'🥣'},
-  {id:'c21',name:'Mother Dairy Tonned Milk 1L',brand:'Mother Dairy',cat:'dairy',unit:'packet',emoji:'🥛'},
-  {id:'c22',name:'Britannia Bread 400g',brand:'Britannia',cat:'dairy',unit:'packet',emoji:'🍞'},
-  {id:'c23',name:'Eggs Brown 6 pcs',brand:'Local',cat:'dairy',unit:'piece',emoji:'🥚'},
-  {id:'c24',name:'Eggs Brown 12 pcs',brand:'Local',cat:'dairy',unit:'piece',emoji:'🥚'},
-  {id:'c25',name:'Parle-G 200g',brand:'Parle',cat:'snacks',unit:'packet',emoji:'🍪'},
-  {id:'c26',name:'Lays Classic Salted',brand:'Lays',cat:'snacks',unit:'packet',emoji:'🍿'},
-  {id:'c27',name:'Kurkure Masala Munch',brand:'Kurkure',cat:'snacks',unit:'packet',emoji:'🌽'},
-  {id:'c28',name:'Uncle Chips 60g',brand:'Uncle Chips',cat:'snacks',unit:'packet',emoji:'🍿'},
-  {id:'c29',name:'Haldiram Bhujia 200g',brand:'Haldiram',cat:'snacks',unit:'packet',emoji:'🥜'},
-  {id:'c30',name:'Maggi 2-min Noodles 280g',brand:'Maggi',cat:'snacks',unit:'packet',emoji:'🍜'},
-  {id:'c31',name:'Thums Up 750ml',brand:'Thums Up',cat:'beverages',unit:'packet',emoji:'🥤'},
-  {id:'c32',name:'Coca Cola 750ml',brand:'Coca-Cola',cat:'beverages',unit:'packet',emoji:'🥤'},
-  {id:'c33',name:'Pepsi 750ml',brand:'Pepsi',cat:'beverages',unit:'packet',emoji:'🥤'},
-  {id:'c34',name:'Bisleri 1L',brand:'Bisleri',cat:'beverages',unit:'packet',emoji:'💧'},
-  {id:'c35',name:'Nescafe Classic 50g',brand:'Nescafe',cat:'beverages',unit:'packet',emoji:'☕'},
-  {id:'c36',name:'Tata Tea Premium 500g',brand:'Tata',cat:'beverages',unit:'packet',emoji:'🍵'},
-  {id:'c37',name:'MDH Garam Masala 100g',brand:'MDH',cat:'masala',unit:'packet',emoji:'🌶️'},
-  {id:'c38',name:'Everest Garam Masala',brand:'Everest',cat:'masala',unit:'packet',emoji:'🌶️'},
-  {id:'c39',name:'Turmeric Powder 500g',brand:'Local',cat:'masala',unit:'packet',emoji:'🟡'},
-  {id:'c40',name:'Red Chilli Powder 500g',brand:'Local',cat:'masala',unit:'packet',emoji:'🌶️'},
-  {id:'c41',name:'Coriander Powder 500g',brand:'Local',cat:'masala',unit:'packet',emoji:'🌿'},
-  {id:'c42',name:'Hing 50g',brand:'Local',cat:'masala',unit:'packet',emoji:'🟤'},
-  {id:'c43',name:'Colgate MaxFresh 150g',brand:'Colgate',cat:'personal',unit:'packet',emoji:'🪥'},
-  {id:'c44',name:'Dettol Handwash 200ml',brand:'Dettol',cat:'personal',unit:'packet',emoji:'🧴'},
-  {id:'c45',name:'Lifebuoy Soap 100g',brand:'Lifebuoy',cat:'personal',unit:'packet',emoji:'🧼'},
-  {id:'c46',name:'Parachute Coconut Oil 200ml',brand:'Parachute',cat:'personal',unit:'packet',emoji:'🫙'},
-  {id:'c47',name:'Surf Excel 1kg',brand:'Surf Excel',cat:'cleaning',unit:'packet',emoji:'🫧'},
-  {id:'c48',name:'Tide Plus 1kg',brand:'Tide',cat:'cleaning',unit:'packet',emoji:'🫧'},
-  {id:'c49',name:'Harpic 1L',brand:'Harpic',cat:'cleaning',unit:'packet',emoji:'🧹'},
-  {id:'c50',name:'Lizol 975ml',brand:'Lizol',cat:'cleaning',unit:'packet',emoji:'🪣'},
-  {id:'c51',name:'Reynolds 045 Pen',brand:'Reynolds',cat:'other',unit:'packet',emoji:'🖊️'},
-  {id:'c52',name:'Classmate Notebook',brand:'Classmate',cat:'other',unit:'piece',emoji:'📓'},
-  {id:'c53',name:'Idli Rice 1kg',brand:'Local',cat:'rice',unit:'packet',emoji:'🍚'},
-  {id:'c54',name:'Whole Urad 1kg',brand:'Local',cat:'dal',unit:'packet',emoji:'🫘'},
-];
-
-const CAT_LABELS = {
-  all:'All',atta:'Atta',rice:'Rice',dal:'Dal',oil:'Oil & ghee',staples:'Staples',
-  dairy:'Dairy',snacks:'Snacks',beverages:'Beverages',masala:'Masala',
-  personal:'Personal',cleaning:'Cleaning',other:'Other'
-};
-
-// ══════════════════════════════════
-//  STATE
-// ══════════════════════════════════
-let shops = JSON.parse(localStorage.getItem('tg_shops')||'[]');
-let currentShop = JSON.parse(localStorage.getItem('tg_currentShop')||'null');
-let cart = [];
-let viewingShop = null;
-let selectedLang = 'hinglish';
-let catSelectedIds = new Set();
-let catPrices = {};
-let addCatSelectedIds = new Set();
-let custLat = null, custLng = null;
-
-const WA = '919193738863';
-const GST_RATE = 0.18;
-const HANDLING_CHARGE = 3;
-
-// ══════════════════════════════════
-//  UTILS
-// ══════════════════════════════════
-function goPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
-function goStep(id){ goPage(id); }
-function showToast(msg,dur=2500){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',dur); }
-function saveShops(){ localStorage.setItem('tg_shops',JSON.stringify(shops)); }
-function saveCurrentShop(){ localStorage.setItem('tg_currentShop',JSON.stringify(currentShop)); }
-function dist(lat1,lon1,lat2,lon2){ const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180,a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2; return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)); }
-function genId(){ return 'shop_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function getShopURL(shopId){ return `${location.origin}${location.pathname}?shop=${shopId}`; }
-function logout(){ currentShop=null; localStorage.removeItem('tg_currentShop'); goPage('pg-landing'); }
-
-// ══════════════════════════════════
-//  LANDING
-// ══════════════════════════════════
-function goToShopOnboard(){
-  if(currentShop){ loadShopDashboard(); return; }
-  goPage('pg-lang');
-}
-function goToCustomer(){ goPage('pg-cust-home'); loadNearbyShops(); }
-
-// ══════════════════════════════════
-//  STEP 1: LANGUAGE
-// ══════════════════════════════════
-function selectLang(el, lang){
-  document.querySelectorAll('.lang-card').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected'); selectedLang=lang;
-}
-
-// ══════════════════════════════════
-//  STEP 2: WA VALIDATE
-// ══════════════════════════════════
-function validateWA(){
-  const v=document.getElementById('waNum').value.trim();
-  if(v.length!==10||isNaN(v)){ showToast('⚠️ 10 digit ka valid number daalo'); return; }
-  goStep('pg-shopbasic');
-}
-
-// ══════════════════════════════════
-//  STEP 3: SHOP BASICS
-// ══════════════════════════════════
-function previewShopPhoto(inp){
-  if(inp.files&&inp.files[0]){
-    const r=new FileReader(); r.onload=e=>{ document.getElementById('shopPhotoPreview').innerHTML=`<img src="${e.target.result}" style="width:80px;height:80px;border-radius:10px;object-fit:cover;">`; }; r.readAsDataURL(inp.files[0]);
-  }
-}
-function saveShopBasic(){
-  const name=document.getElementById('shopNameInp').value.trim();
-  const area=document.getElementById('shopAreaInp').value.trim();
-  const pin=document.getElementById('shopPinInp').value.trim();
-  if(!name||!area){ showToast('⚠️ Shop name aur area zaroori hai'); return; }
-  if(!navigator.geolocation){ showToast('⚠️ Location support nahi hai'); return; }
-  showToast('📍 Location fetch ho rahi hai...');
-  navigator.geolocation.getCurrentPosition(pos=>{
-    const wa=document.getElementById('waNum').value.trim();
-    const shop={ id:genId(), name, area, pin, waNum:wa, lang:selectedLang, lat:pos.coords.latitude, lng:pos.coords.longitude, products:[], orders:[], createdAt:Date.now() };
-    currentShop=shop; shops.push(shop); saveShops(); saveCurrentShop();
-    goPage('pg-catalogue'); renderCatalogue();
-  }, ()=>{
-    const wa=document.getElementById('waNum').value.trim();
-    const shop={ id:genId(), name, area, pin, waNum:wa, lang:selectedLang, lat:null, lng:null, products:[], orders:[], createdAt:Date.now() };
-    currentShop=shop; shops.push(shop); saveShops(); saveCurrentShop();
-    goPage('pg-catalogue'); renderCatalogue();
-  });
-}
-
-// ══════════════════════════════════
-//  STEP 4: CATALOGUE
-// ══════════════════════════════════
-function renderCatalogue(){
-  const cats=['all',...new Set(CATALOGUE.map(p=>p.cat))];
-  document.getElementById('catPills').innerHTML=cats.map((c,i)=>
-    `<div class="cat-pill${i===0?' active':''}" onclick="catFilter('${c}',this)">${CAT_LABELS[c]||c}</div>`
-  ).join('');
-  filterCatalogue();
-}
-let activeCatFilter='all';
-function catFilter(cat,el){ activeCatFilter=cat; document.querySelectorAll('#catPills .cat-pill').forEach(p=>p.classList.remove('active')); el.classList.add('active'); filterCatalogue(); }
-
-function filterCatalogue(){
-  const q=document.getElementById('catSearch').value.toLowerCase();
-  const filtered=CATALOGUE.filter(p=>(activeCatFilter==='all'||p.cat===activeCatFilter)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));
-  document.getElementById('catList').innerHTML=filtered.map(p=>{
-    const sel=catSelectedIds.has(p.id);
-    return `<div class="prod-row${sel?' selected':''}" id="catrow-${p.id}">
-      <div class="prod-thumb">${p.emoji||'📦'}</div>
-      <div class="prod-info"><div class="name">${p.name}</div><div class="meta">${p.brand} · ${p.unit}</div></div>
-      ${sel?`<div class="price-row"><div class="price-input-wrap">₹ <input type="number" value="${catPrices[p.id]||50}" style="width:60px;background:none;border:none;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;outline:none;" onchange="setCatPrice('${p.id}',this.value)"></div><button class="del-btn" onclick="removeCatSel('${p.id}')">✕</button></div>`:
-      `<button class="prod-add-btn" onclick="addCatSel('${p.id}')">+ Add</button>`}
-    </div>`;
-  }).join('');
-  updateCatBar();
-}
-
-function addCatSel(id){ catSelectedIds.add(id); if(!catPrices[id]) catPrices[id]=50; filterCatalogue(); }
-function removeCatSel(id){ catSelectedIds.delete(id); filterCatalogue(); }
-function setCatPrice(id,val){ catPrices[id]=parseInt(val)||0; }
-function updateCatBar(){
-  const n=catSelectedIds.size;
-  document.getElementById('catSelCount').textContent=n;
-  document.getElementById('catRemaining').textContent=Math.max(0,5-n);
-  const btn=document.getElementById('shopLockBtn');
-  if(n>=5){ btn.disabled=false; btn.textContent='Shop lock karo →'; btn.style.opacity='1'; }
-  else{ btn.disabled=true; btn.textContent=`Aur ${5-n} chuno`; }
-}
-
-function lockShop(){
-  const prods=[...catSelectedIds].map(id=>{
-    const p=CATALOGUE.find(x=>x.id===id);
-    return {...p, price: catPrices[id]||50, inStock:true};
-  });
-  currentShop.products=prods; updateShopInList(); saveCurrentShop();
-  loadShopDashboard();
-}
-
-function updateShopInList(){
-  const idx=shops.findIndex(s=>s.id===currentShop.id);
-  if(idx>=0) shops[idx]=currentShop; else shops.push(currentShop);
-  saveShops();
-}
-
-// ══════════════════════════════════
-//  SHOP DASHBOARD
-// ══════════════════════════════════
-// ── TRIAL HELPERS ──
-const TRIAL_DAYS = 30;
-const SUB_UPI = '9193738863@ybl';
-
-function getTrialInfo(){
-  const created = currentShop.createdAt || Date.now();
-  const elapsed = Date.now() - created;
-  const daysUsed = Math.floor(elapsed / (1000*60*60*24));
-  const daysLeft = Math.max(0, TRIAL_DAYS - daysUsed);
-  const expired = daysLeft === 0;
-  return { daysUsed, daysLeft, expired };
-}
-
-function copyUPI(){
-  navigator.clipboard.writeText(SUB_UPI).then(()=>showToast('✅ UPI ID copy hua!'));
-}
-
-function paymentDoneWA(){
-  const msg=`💳 *TheGiggle Store — Subscription Payment*\n\n🏪 Shop: ${currentShop.name}\n📱 WhatsApp: +91${currentShop.waNum}\n\nMaine ₹299 UPI se pay kar diya hai.\nKripya subscription activate karo.\n\n_UPI: ${SUB_UPI}_`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
-}
-
-function loadShopDashboard(){
-  const {daysLeft, expired} = getTrialInfo();
-
-  // If trial expired, block and show payment page
-  if(expired){ goPage('pg-expired'); return; }
-
-  document.getElementById('dashShopName').textContent=currentShop.name;
-  document.getElementById('dashProdCount').textContent=`${currentShop.products.length} products`;
-  document.getElementById('dashLinkPreview').textContent=getShopURL(currentShop.id).slice(0,40)+'...';
-  const orders=currentShop.orders||[];
-  document.getElementById('dashOrders').textContent=orders.length;
-  const sale=orders.reduce((a,o)=>a+o.total,0);
-  document.getElementById('dashSale').textContent=`₹${sale}`;
-
-  // Update trial banner dynamically
-  const banner = document.getElementById('trialBanner');
-  const titleEl = document.getElementById('trialTitle');
-  const subEl = document.getElementById('trialSub');
-  if(daysLeft <= 5){
-    // Urgent warning — red tint
-    banner.style.background='#FEF2F2';
-    banner.style.border='1px solid #FECACA';
-    titleEl.style.color='#DC2626';
-    titleEl.textContent = `⚠️ Trial khatam hone wala hai!`;
-    subEl.textContent = `Sirf ${daysLeft} din bache — ₹299/month subscribe karo`;
-  } else {
-    titleEl.textContent = `🎉 Free Trial — ${daysLeft} din baaki`;
-    subEl.textContent = `Trial khatam hone ke baad ₹299/month lagega`;
-  }
-
-  renderDashOrders();
-  goPage('pg-shop-home');
-}
-
-function renderDashOrders(){
-  const orders=(currentShop.orders||[]).slice().reverse();
-  const el=document.getElementById('dashOrderList');
-  if(!orders.length){ el.innerHTML='<div class="empty-state"><div class="es-icon">📭</div><p>Aaj abhi koi order nahi aaya.</p></div>'; return; }
-  el.innerHTML=orders.map(o=>`
-    <div class="order-card">
-      <div class="oc-head"><span class="oc-id">#${o.id}</span><span class="tag-new">New</span></div>
-      <div class="oc-items">${o.items.map(i=>`${i.emoji||'📦'} ${i.name} ×${i.qty}`).join(' · ')}</div>
-      <div class="oc-foot"><span class="oc-total">₹${o.total}</span>
-        <button style="background:var(--g);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;" onclick="forwardOrder('${o.id}')">💬 Forward</button>
-      </div>
-    </div>`).join('');
-}
-
-// ══════════════════════════════════
-//  BOTTOM NAV TABS
-// ══════════════════════════════════
-function showBotTab(tab){
-  const tabMap={'tab-home':'pg-shop-home','tab-products':'pg-shop-products','tab-shop':'pg-shop-settings','tab-link':'pg-shop-link'};
-  goPage(tabMap[tab]||'pg-shop-home');
-  if(tab==='tab-home') loadShopDashboard();
-  if(tab==='tab-products') renderShopProducts();
-  if(tab==='tab-shop') loadSettings();
-  if(tab==='tab-link') loadLinkPage();
-  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll(`[id="${tab}"]`).forEach(b=>b.classList.add('active'));
-}
-
-// ══════════════════════════════════
-//  PRODUCTS TAB
-// ══════════════════════════════════
-function renderShopProducts(){
-  document.getElementById('prodSubtitle').textContent=`${currentShop.products.length} SKU lines · tap = edit`;
-  document.getElementById('shopProdList').innerHTML=currentShop.products.map((p,i)=>`
-    <div class="prod-row" style="cursor:pointer;" onclick="editProdPrice(${i})">
-      <div class="prod-thumb">${p.emoji||'📦'}</div>
-      <div class="prod-info"><div class="name">${p.name}</div><div class="meta">${p.cat||''} · ${p.unit||'packet'}</div></div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:16px;font-weight:900;">₹${p.price}</span>
-        <span style="font-size:18px;cursor:pointer;color:var(--muted);">✏️</span>
-      </div>
-    </div>`).join('');
-}
-
-function editProdPrice(idx){
-  const p=currentShop.products[idx];
-  const newPrice=prompt(`${p.name} — nayi price daalo (₹):`,p.price);
-  if(newPrice!==null&&!isNaN(newPrice)&&newPrice>0){
-    currentShop.products[idx].price=parseInt(newPrice);
-    updateShopInList(); saveCurrentShop(); renderShopProducts();
-    showToast('✅ Price update hua!');
-  }
-}
-
-function openCustomModal(){ document.getElementById('customModal').classList.add('open'); }
-function closeCustomModal(){ document.getElementById('customModal').classList.remove('open'); }
-function addCustomProd(){
-  const name=document.getElementById('cpName').value.trim();
-  const cat=document.getElementById('cpCat').value;
-  const price=parseInt(document.getElementById('cpPrice').value)||0;
-  if(!name||!price){ showToast('⚠️ Name aur price zaroori hai'); return; }
-  const newP={id:'cp_'+Date.now(),name,cat,unit:'packet',price,emoji:'📦',inStock:true,brand:'Custom'};
-  currentShop.products.push(newP); updateShopInList(); saveCurrentShop();
-  closeCustomModal(); renderShopProducts(); showToast('✅ Product add hua!');
-}
-
-function openAddCatalogue(){
-  addCatSelectedIds=new Set();
-  filterAddCat();
-  document.getElementById('addCatOverlay').classList.add('open');
-}
-function closeAddCatalogue(){ document.getElementById('addCatOverlay').classList.remove('open'); }
-function filterAddCat(){
-  const q=(document.getElementById('addCatSearch').value||'').toLowerCase();
-  const existIds=new Set(currentShop.products.map(p=>p.id));
-  const filtered=CATALOGUE.filter(p=>!existIds.has(p.id)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));
-  document.getElementById('addCatList').innerHTML=filtered.map(p=>{
-    const sel=addCatSelectedIds.has(p.id);
-    return `<div class="prod-row${sel?' selected':''}">
-      <div class="prod-thumb">${p.emoji||'📦'}</div>
-      <div class="prod-info"><div class="name">${p.name}</div><div class="meta">${p.brand} · ${p.unit}</div></div>
-      <button class="prod-add-btn" onclick="toggleAddCat('${p.id}',this)">${sel?'✓ Added':'+ Add'}</button>
-    </div>`;
-  }).join('');
-}
-function toggleAddCat(id,btn){
-  if(addCatSelectedIds.has(id)){ addCatSelectedIds.delete(id); btn.textContent='+ Add'; btn.closest('.prod-row').classList.remove('selected'); }
-  else{ addCatSelectedIds.add(id); btn.textContent='✓ Added'; btn.closest('.prod-row').classList.add('selected'); }
-}
-function saveFromDrawerCat(){
-  addCatSelectedIds.forEach(id=>{
-    const p=CATALOGUE.find(x=>x.id===id);
-    if(p){ currentShop.products.push({...p,price:50,inStock:true}); }
-  });
-  updateShopInList(); saveCurrentShop(); closeAddCatalogue(); renderShopProducts();
-  showToast(`✅ ${addCatSelectedIds.size} products add kiye!`);
-}
-
-// ══════════════════════════════════
-//  SETTINGS TAB
-// ══════════════════════════════════
-function loadSettings(){
-  document.getElementById('sShopName').value=currentShop.name||'';
-  document.getElementById('sWaNum').value=currentShop.waNum||'';
-  document.getElementById('sArea').value=currentShop.area||'';
-  document.getElementById('sPin').value=currentShop.pin||'';
-}
-function saveSettings(){
-  currentShop.name=document.getElementById('sShopName').value.trim();
-  currentShop.waNum=document.getElementById('sWaNum').value.trim();
-  currentShop.area=document.getElementById('sArea').value.trim();
-  currentShop.pin=document.getElementById('sPin').value.trim();
-  updateShopInList(); saveCurrentShop(); showToast('✅ Settings save hua!');
-}
-
-// ══════════════════════════════════
-//  LINK & QR TAB
-// ══════════════════════════════════
-function loadLinkPage(){
-  const url=getShopURL(currentShop.id);
-  document.getElementById('shopLinkDisplay').textContent=url;
-  document.getElementById('qrShopLabel').textContent=currentShop.name;
-  document.getElementById('qrDiv').innerHTML='';
-  new QRCode(document.getElementById('qrDiv'),{text:url,width:200,height:200,colorDark:'#000000',colorLight:'#ffffff'});
-}
-function copyShopLink(){
-  navigator.clipboard.writeText(getShopURL(currentShop.id)).then(()=>showToast('🔗 Link copy hua!'));
-}
-function downloadQR(){
-  setTimeout(()=>{
-    const c=document.querySelector('#qrDiv canvas');
-    if(!c){ showToast('⚠️ QR ready nahi hai'); return; }
-    const a=document.createElement('a'); a.download=`${currentShop.name}-QR.png`; a.href=c.toDataURL(); a.click();
-    showToast('⬇️ QR download hua!');
-  },100);
-}
-function printQR(){
-  const c=document.querySelector('#qrDiv canvas');
-  if(!c){ showToast('⚠️ QR ready nahi hai'); return; }
-  const w=window.open('');
-  w.document.write(`<img src="${c.toDataURL()}" style="width:300px"><p style="font-size:20px;font-weight:bold;text-align:center">${currentShop.name}</p><p style="text-align:center;font-size:12px">TheGiggle Store</p>`);
-  w.print();
-}
-function shareWA(){
-  const url=getShopURL(currentShop.id);
-  const msg=`🛍️ *${currentShop.name}* aab online hai!\n\nOrder karo yahaan se:\n${url}\n\n_Powered by TheGiggle Store_`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
-}
-
-// ══════════════════════════════════
-//  CUSTOMER: NEARBY SHOPS
-// ══════════════════════════════════
-function loadNearbyShops(){
-  if(!navigator.geolocation){ renderShopsList(null,null); return; }
-  navigator.geolocation.getCurrentPosition(pos=>{
-    custLat=pos.coords.latitude; custLng=pos.coords.longitude;
-    document.getElementById('custLocStatus').textContent=`📍 Tumhari location: ${custLat.toFixed(4)}, ${custLng.toFixed(4)}`;
-    renderShopsList(custLat,custLng);
-  },()=>{ document.getElementById('custLocStatus').textContent='⚠️ Location allow karo behetar results ke liye'; renderShopsList(null,null); });
-}
-
-function renderShopsList(lat,lng){
-  const freshShops=JSON.parse(localStorage.getItem('tg_shops')||'[]');
-  if(!freshShops.length){ document.getElementById('shopsList').innerHTML='<div class="empty-state"><div class="es-icon">🏪</div><p>Koi dukaan abhi tak register nahi hui.</p></div>'; return; }
-  const sorted=freshShops.map(s=>{
-    let d=null;
-    if(lat&&lng&&s.lat&&s.lng) d=dist(lat,lng,s.lat,s.lng);
-    return {...s,_dist:d};
-  }).sort((a,b)=>(a._dist||999)-(b._dist||999));
-
-  document.getElementById('shopsList').innerHTML=sorted.map(s=>{
-    const inRange=s._dist===null||s._dist<=5;
-    const distTxt=s._dist!==null?`${s._dist.toFixed(1)} km`:null;
-    return `<div class="shop-card${!inRange?' far':''}" ${inRange?`onclick="openShop('${s.id}')"`:'title="5km se bahar"'}>
-      <div class="sname">${s.name}</div>
-      <div class="saddr">📍 ${s.area||'Agra'}${s.pin?' — '+s.pin:''}</div>
-      <div class="dist-row">
-        <div>${s.products.length} products</div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          ${distTxt?`<span class="dist-badge">${distTxt}</span>`:''}
-          ${!inRange?'<span class="far-badge">Too Far</span>':'<span class="open-badge"><span class="open-dot"></span>Open</span>'}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// ══════════════════════════════════
-//  CUSTOMER: OPEN SHOP
-// ══════════════════════════════════
-function openShop(shopId){
-  const freshShops=JSON.parse(localStorage.getItem('tg_shops')||'[]');
-  viewingShop=freshShops.find(s=>s.id===shopId);
-  if(!viewingShop){ showToast('⚠️ Shop nahi mili'); return; }
-  cart=[];
-  document.getElementById('custShopName').textContent=viewingShop.name;
-  document.getElementById('custShopAddr').textContent=`📍 ${viewingShop.area||'Agra'}`;
-  renderCustProds();
-  updateCartFloat();
-  goPage('pg-cust-shop');
-}
-
-function renderCustProds(){
-  const q=(document.getElementById('custSearch').value||'').toLowerCase();
-  const prods=(viewingShop.products||[]).filter(p=>p.name.toLowerCase().includes(q));
-  document.getElementById('custProdList').innerHTML=prods.map(p=>{
-    const ci=cart.find(c=>c.id===p.id);
-    return `<div class="sprod-row">
-      <div class="sprod-thumb">${p.emoji||'📦'}</div>
-      <div class="sprod-info"><div class="sn">${p.name}</div><div class="sp">₹${p.price}</div></div>
-      ${ci?`<div class="qty-ctrl"><button onclick="cartAdj('${p.id}',-1)">−</button><span>${ci.qty}</span><button onclick="cartAdj('${p.id}',1)">+</button></div>`:
-      `<button class="add-btn-cust" onclick="cartAdd('${p.id}')">+ Add</button>`}
-    </div>`;
-  }).join('');
-}
-function filterCustProds(){ renderCustProds(); }
-
-function cartAdd(id){
-  const p=viewingShop.products.find(x=>x.id===id);
-  if(!p) return;
-  cart.push({...p,qty:1});
-  renderCustProds(); updateCartFloat();
-}
-function cartAdj(id,delta){
-  const idx=cart.findIndex(c=>c.id===id);
-  if(idx<0) return;
-  cart[idx].qty+=delta;
-  if(cart[idx].qty<=0) cart.splice(idx,1);
-  renderCustProds(); updateCartFloat();
-}
-function updateCartFloat(){
-  const count=cart.reduce((a,c)=>a+c.qty,0);
-  const total=cart.reduce((a,c)=>a+c.qty*c.price,0);
-  document.getElementById('cartCount').textContent=count;
-  document.getElementById('cfBadge').textContent=count;
-  document.getElementById('cfTotal').textContent=`₹${total}`;
-  document.getElementById('cartFloat').classList.toggle('hidden',count===0);
-}
-
-function openCartDrawer(){
-  renderCartDrawer();
-  document.getElementById('cartOverlay').classList.add('open');
-}
-function closeCartDrawer(){ document.getElementById('cartOverlay').classList.remove('open'); }
-
-function renderCartDrawer(){
-  const el=document.getElementById('cartItemsList');
-  const footer=document.getElementById('cartFooter');
-  const empty=document.getElementById('cartEmpty');
-  if(!cart.length){ el.innerHTML=''; footer.classList.add('hidden'); empty.classList.remove('hidden'); return; }
-  empty.classList.add('hidden'); footer.classList.remove('hidden');
-  let total=0;
-  el.innerHTML=cart.map(c=>{ total+=c.qty*c.price; return `<div class="ci"><div class="sprod-thumb" style="width:44px;height:44px;">${c.emoji||'📦'}</div><div class="ci-info"><div class="ci-name">${c.name}</div><div class="ci-price">₹${c.price} × ${c.qty}</div></div><div class="ci-total">₹${c.qty*c.price}</div><div class="qty-ctrl" style="margin-left:4px;"><button onclick="cartAdj('${c.id}',-1);renderCartDrawer();updateCartFloat();">−</button><span>${c.qty}</span><button onclick="cartAdj('${c.id}',1);renderCartDrawer();updateCartFloat();">+</button></div></div>`; }).join('');
-  document.getElementById('cartTotalAmt').textContent=`₹${total}`;
-}
-
-// ══════════════════════════════════
-//  NEW: GO TO CHECKOUT / BILL PAGE
-// ══════════════════════════════════
-function goToCheckout(){
-  if(!cart.length){ showToast('⚠️ Cart khaali hai'); return; }
-  closeCartDrawer();
-
-  // Calculate amounts
-  const subtotal = cart.reduce((a,c)=>a+c.qty*c.price, 0);
-  const gst = Math.round(subtotal * GST_RATE);
-  const grandTotal = subtotal + gst + HANDLING_CHARGE;
-
-  // Render itemized bill
-  document.getElementById('billItemsList').innerHTML = cart.map(c=>`
-    <div class="bill-row">
-      <div>
-        <div class="br-name">${c.emoji||'📦'} ${c.name}</div>
-        <div class="br-qty">₹${c.price} × ${c.qty}</div>
-      </div>
-      <div class="br-amt">₹${c.qty*c.price}</div>
-    </div>`).join('');
-
-  document.getElementById('billSubtotal').textContent = `₹${subtotal}`;
-  document.getElementById('billGst').textContent = `₹${gst}`;
-  document.getElementById('billHandling').textContent = `₹${HANDLING_CHARGE}`;
-  document.getElementById('billGrandTotal').textContent = `₹${grandTotal}`;
-
-  goPage('pg-checkout');
-}
-
-function backToCart(){
-  goPage('pg-cust-shop');
-  openCartDrawer();
-}
-
-// ══════════════════════════════════
-//  PLACE ORDER (now from checkout page, with customer details)
-// ══════════════════════════════════
-function placeOrder(){
-  const custName = document.getElementById('custName').value.trim();
-  const custPhone = document.getElementById('custPhone').value.trim();
-  const custAddress = document.getElementById('custAddress').value.trim();
-
-  if(!custName){ showToast('⚠️ Apna naam daalo'); return; }
-  if(custPhone.length!==10||isNaN(custPhone)){ showToast('⚠️ 10 digit ka phone number daalo'); return; }
-  if(!custAddress){ showToast('⚠️ Delivery address daalo'); return; }
-  if(!cart.length){ showToast('⚠️ Cart khaali hai'); return; }
-
-  // Compute bill
-  const subtotal = cart.reduce((a,c)=>a+c.qty*c.price, 0);
-  const gst = Math.round(subtotal * GST_RATE);
-  const grandTotal = subtotal + gst + HANDLING_CHARGE;
-
-  const orderId = 'ORD'+Date.now().toString(36).toUpperCase();
-
-  // Item list for WA message
-  const itemLines = cart.map(c=>`  • ${c.name} ×${c.qty} = ₹${c.qty*c.price}`).join('\n');
-
-  const msg =
-`🛍️ *TheGiggle Store — Naya Order!*
-
-🏪 *Dukaan:* ${viewingShop.name}
-📍 ${viewingShop.area||''}
-
-📦 *Order Items:*
-${itemLines}
-
-──────────────────
-🧾 *Bill Breakdown:*
-  Items subtotal : ₹${subtotal}
-  GST (18%)      : ₹${gst}
-  Handling charge: ₹${HANDLING_CHARGE}
-──────────────────
-💰 *Total Payable : ₹${grandTotal}*
-
-👤 *Customer Details:*
-  Naam    : ${custName}
-  Phone   : +91 ${custPhone}
-  Address : ${custAddress}
-
-📋 Order ID: #${orderId}`;
-
-  // Save order to shop in localStorage
-  const freshShops=JSON.parse(localStorage.getItem('tg_shops')||'[]');
-  const idx=freshShops.findIndex(s=>s.id===viewingShop.id);
-  if(idx>=0){
-    if(!freshShops[idx].orders) freshShops[idx].orders=[];
-    freshShops[idx].orders.push({
-      id:orderId,
-      items:cart.map(c=>({id:c.id,name:c.name,qty:c.qty,price:c.price,emoji:c.emoji})),
-      total:grandTotal,
-      custName, custPhone, custAddress,
-      createdAt:Date.now()
-    });
-    localStorage.setItem('tg_shops',JSON.stringify(freshShops));
-  }
-
-  // Open WhatsApp — all orders come to TheGiggle owner
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
-
-  cart=[]; updateCartFloat(); renderCustProds();
-  showToast('✅ WhatsApp khul raha hai!');
-  goPage('pg-cust-shop');
-}
-
-// ══════════════════════════════════
-//  FORWARD ORDER TO WA
-// ══════════════════════════════════
-function forwardOrder(orderId){
-  const order=(currentShop.orders||[]).find(o=>o.id===orderId);
-  if(!order) return;
-  const items=order.items.map(i=>`• ${i.name} ×${i.qty}`).join('\n');
-  const msg=`🚴 *Delivery Assignment*\n📦 Order #${orderId}\n\n${items}\n\n📍 Pick from: ${currentShop.name}, ${currentShop.area}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
-}
-
-// ══════════════════════════════════
-//  URL ROUTING — shop?=id
-// ══════════════════════════════════
-function checkURLShop(){
-  const p=new URLSearchParams(location.search);
-  const shopId=p.get('shop');
-  if(shopId){
-    const freshShops=JSON.parse(localStorage.getItem('tg_shops')||'[]');
-    const s=freshShops.find(x=>x.id===shopId);
-    if(s){ viewingShop=s; cart=[]; document.getElementById('custShopName').textContent=s.name; document.getElementById('custShopAddr').textContent=`📍 ${s.area||''}`; renderCustProds(); updateCartFloat(); goPage('pg-cust-shop'); return true; }
-  }
-  return false;
-}
-
-// ══════════════════════════════════
-//  INIT
-// ══════════════════════════════════
-window.addEventListener('load',()=>{
-  shops=JSON.parse(localStorage.getItem('tg_shops')||'[]');
-  if(checkURLShop()) return;
-  currentShop=JSON.parse(localStorage.getItem('tg_currentShop')||'null');
-  if(currentShop){
-    const fresh=shops.find(s=>s.id===currentShop.id);
-    if(fresh){ currentShop=fresh; saveCurrentShop(); loadShopDashboard(); return; }
-  }
-  goPage('pg-landing');
-});
-</script>
+  <script>
+    /**
+     * ============================================================================
+     * 3D ROYAL WEDDING INVITATION CARD ENGINE (THREE.JS)
+     * 100% Authentic Physical Card Structure & Verbatim Hindi Typography
+     * ============================================================================
+     */
+
+    let scene, camera, renderer, controls;
+    let cardRoot, jacketBaseMesh, jacketFlapPivot, innerCardPivot, innerFrontLeafPivot, innerBackLeafMesh;
+    let goldParticles;
+
+    // Card Animation Stages:
+    // Stage 0: Completely Closed Outer Jacket (360° Front & Back viewable)
+    // Stage 1: Outer Jacket Flap Opened (Reveals Inner Card Cover: "श्री निमंत्रण", GS, Shubh Vivah, Gaurav & Shikha)
+    // Stage 2: Inner Card Bi-Fold Opened (Reveals Inner Left "माँगलिक कार्यक्रम" & Inner Right "परिणयोत्सव" side-by-side)
+    let currentStage = 0;
+
+    // Target & Current Rotation Angles (in radians)
+    let targetFlapAngle = 0;
+    let currentFlapAngle = 0;
+
+    let targetInnerLiftZ = 0.015;
+    let currentInnerLiftZ = 0.015;
+
+    let targetInnerOpenAngle = 0;
+    let currentInnerOpenAngle = 0;
+
+    // Camera Smooth Interpolation Targets
+    let isCameraLerping = false;
+    let targetCamPos = new THREE.Vector3(0, 0.2, 6.2);
+    let targetControlsTarget = new THREE.Vector3(0, 0, 0);
+
+    // Raycaster for tap/click detection on the 3D card
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    // Card Physical Proportions (Landscape Royal Pocket Card matching user's photos)
+    const CARD_W = 4.4;
+    const CARD_H = 3.15;
+    const CARD_THICK = 0.022;
+
+    // Color Palette extracted directly from the physical card photos
+    const COLORS = {
+      ivoryBase: '#f3ede0',
+      ivoryWarm: '#ebe2cf',
+      watermarkLeaf: 'rgba(176, 166, 146, 0.22)',
+      maroonPrimary: '#5b1c1a',
+      maroonDark: '#3f1110',
+      goldAntique: '#856b3c',
+      silverFoil: '#9fa3a7',
+      borderDark: '#4a3c31',
+      roseCoral: '#c8644c',
+      rosePeach: '#dfa06e',
+      leafSage: '#6e7f68'
+    };
+
+    /**
+     * Helper: Draws the delicate botanical leaf watermark background & corner floral bouquets
+     * matching the exact ivory textured paper of the physical card.
+     */
+    function paintIvoryFloralPaper(ctx, w, h, options = {}) {
+      const {
+        hasBorder = true,
+        topRightFlowers = false,
+        bottomLeftFlowers = false,
+        watermarkDensity = 1
+      } = options;
+
+      // 1. Base warm ivory paper gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, '#f5efe2');
+      bgGrad.addColorStop(0.5, '#efe7d6');
+      bgGrad.addColorStop(1, '#e8dec9');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle paper fiber grain
+      ctx.save();
+      ctx.fillStyle = 'rgba(130, 110, 80, 0.03)';
+      for (let i = 0; i < 3500; i++) {
+        const rx = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+        const ry = (Math.sin(i * 78.233) * 43758.5453 % 1 + 1) % 1 * h;
+        ctx.fillRect(rx, ry, 3, 1.5);
+      }
+      ctx.restore();
+
+      // 2. Subtle botanical leaf stems watermark across background
+      ctx.save();
+      ctx.strokeStyle = 'rgba(165, 154, 134, 0.25)';
+      ctx.fillStyle = 'rgba(175, 165, 145, 0.16)';
+      ctx.lineWidth = 3;
+
+      const drawBotanicalBranch = (startX, startY, angle, scale) => {
+        ctx.save();
+        ctx.translate(startX, startY);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(120, -80, 260, -40, 420, -140);
+        ctx.stroke();
+
+        const leafPositions = [
+          { x: 70, y: -38, a: -0.6, s: 1 },
+          { x: 110, y: -52, a: 0.5, s: 0.9 },
+          { x: 180, y: -62, a: -0.5, s: 1.1 },
+          { x: 230, y: -68, a: 0.6, s: 1.0 },
+          { x: 300, y: -92, a: -0.45, s: 1.05 },
+          { x: 350, y: -112, a: 0.55, s: 0.85 }
+        ];
+
+        leafPositions.forEach(lp => {
+          ctx.save();
+          ctx.translate(lp.x, lp.y);
+          ctx.rotate(lp.a);
+          ctx.scale(lp.s, lp.s);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(45, -24, 95, 0);
+          ctx.quadraticCurveTo(45, 24, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+        ctx.restore();
+      };
+
+      drawBotanicalBranch(40, h * 0.35, -0.15, 1.25 * watermarkDensity);
+      drawBotanicalBranch(w * 0.45, h * 0.88, -0.35, 1.3 * watermarkDensity);
+      drawBotanicalBranch(w * 0.92, h * 0.25, 2.7, 1.15 * watermarkDensity);
+      drawBotanicalBranch(w * 0.15, h * 0.92, -0.6, 1.1 * watermarkDensity);
+      ctx.restore();
+
+      // 3. Double hairline rectangular border (authentic physical card frame)
+      if (hasBorder) {
+        ctx.save();
+        const padOuter = 95;
+        const padInner = 112;
+        ctx.strokeStyle = '#5a4d41';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(padOuter, padOuter, w - padOuter * 2, h - padOuter * 2);
+
+        ctx.strokeStyle = '#7a6855';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padInner, padInner, w - padInner * 2, h - padInner * 2);
+        ctx.restore();
+      }
+
+      // 4. Watercolor corner floral clusters (Peach, Coral Roses & Sage Leaves)
+      const drawWatercolorFlower = (cx, cy, radius, petalColor, centerColor) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const petals = 7;
+        for (let p = 0; p < petals; p++) {
+          ctx.save();
+          ctx.rotate((Math.PI * 2 * p) / petals);
+          ctx.fillStyle = petalColor;
+          ctx.beginPath();
+          ctx.ellipse(radius * 0.52, 0, radius * 0.55, radius * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(90, 45, 35, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = centerColor;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const drawSageLeaf = (lx, ly, rot, len) => {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(rot);
+        ctx.fillStyle = '#7a8b74';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.5, -len * 0.26, len, 0);
+        ctx.quadraticCurveTo(len * 0.5, len * 0.26, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = '#4e5d49';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      if (topRightFlowers) {
+        ctx.save();
+        // Leaves
+        drawSageLeaf(w - 260, 110, 2.8, 120);
+        drawSageLeaf(w - 190, 130, 2.3, 110);
+        drawSageLeaf(w - 120, 220, 1.4, 125);
+        drawSageLeaf(w - 110, 310, 1.2, 115);
+        drawSageLeaf(w - 320, 115, 3.0, 100);
+        // Flowers
+        drawWatercolorFlower(w - 135, 145, 58, '#e3a56b', '#8d4925');
+        drawWatercolorFlower(w - 220, 130, 48, '#c95c48', '#5e231c');
+        drawWatercolorFlower(w - 130, 245, 44, '#d9b59c', '#6e4738');
+        drawWatercolorFlower(w - 285, 118, 34, '#cf6a52', '#5b1c1a');
+        drawWatercolorFlower(w - 115, 325, 32, '#c95c48', '#5b1c1a');
+        ctx.restore();
+      }
+
+      if (bottomLeftFlowers) {
+        ctx.save();
+        drawSageLeaf(250, h - 115, -0.3, 120);
+        drawSageLeaf(180, h - 135, -0.8, 110);
+        drawSageLeaf(125, h - 230, -1.7, 125);
+        drawSageLeaf(115, h - 310, -1.9, 110);
+        drawWatercolorFlower(140, h - 150, 58, '#e3a56b', '#8d4925');
+        drawWatercolorFlower(225, h - 132, 46, '#c95c48', '#5e231c');
+        drawWatercolorFlower(132, h - 248, 44, '#d9b59c', '#6e4738');
+        drawWatercolorFlower(285, h - 120, 32, '#cf6a52', '#5b1c1a');
+        ctx.restore();
+      }
+    }
+
+    /**
+     * Helper: Draws an intricate Lord Ganesha Mandala Medallion (matching the physical card)
+     */
+    function drawGaneshaMedallion(ctx, cx, cy, radius, foilColor = '#7e8286', accentColor = '#4c1614') {
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Outer scalloped mandala petals
+      const numPetals = 20;
+      ctx.strokeStyle = foilColor;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 3;
+
+      for (let i = 0; i < numPetals; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / numPetals);
+        ctx.beginPath();
+        ctx.moveTo(radius * 0.72, -14);
+        ctx.quadraticCurveTo(radius * 1.06, 0, radius * 0.72, 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Small decorative dot outside each petal
+        ctx.beginPath();
+        ctx.arc(radius * 1.07, 0, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = foilColor;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Concentric metallic rings
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.74, 0, Math.PI * 2);
+      ctx.fillStyle = '#e7e2d8';
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = foilColor;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.65, 0, Math.PI * 2);
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = accentColor;
+      ctx.stroke();
+
+      // Stylized Sacred Ganesha Emblem inside medallion
+      ctx.strokeStyle = accentColor;
+      ctx.fillStyle = accentColor;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Mukut (Crown)
+      ctx.beginPath();
+      ctx.moveTo(-24, -44);
+      ctx.lineTo(0, -76);
+      ctx.lineTo(24, -44);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-30, -36);
+      ctx.lineTo(30, -36);
+      ctx.stroke();
+
+      // Tilak on forehead
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.lineTo(0, -18);
+      ctx.stroke();
+
+      // Ears (Left & Right)
+      ctx.beginPath();
+      ctx.ellipse(-42, -8, 16, 26, -0.2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(42, -8, 16, 26, 0.2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Trunk curving gracefully to the left with modak/blessings
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-6, -16);
+      ctx.bezierCurveTo(-8, 14, -42, 22, -36, 44);
+      ctx.bezierCurveTo(-32, 56, -14, 52, -18, 40);
+      ctx.stroke();
+
+      // Eyes & Tusks
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(-14, -18, 3, 0, Math.PI * 2);
+      ctx.arc(14, -18, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(14, 2);
+      ctx.lineTo(26, 14);
+      ctx.stroke();
+
+      // Sacred Swastika / Om accent below
+      ctx.font = 'bold 24px "Noto Serif Devanagari", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('॥ श्री ॥', 0, radius * 0.52);
+
+      ctx.restore();
+    }
+
+    /**
+     * Helper: Draws ornamental corner flourish
+     */
+    function drawCornerOrnament(ctx, x, y, rot, color = '#5b1c1a') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(95, 0);
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, 95);
+      ctx.moveTo(14, 14);
+      ctx.quadraticCurveTo(65, 14, 75, 45);
+      ctx.moveTo(14, 14);
+      ctx.quadraticCurveTo(14, 65, 45, 75);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * Helper: Draws Kalash / Manglik Motif
+     */
+    function drawKalashMotif(ctx, cx, cy, color = '#5b1c1a') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+
+      // Pot
+      ctx.beginPath();
+      ctx.arc(0, 10, 22, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Neck
+      ctx.strokeRect(-12, -18, 24, 8);
+
+      // Coconut & Mango leaves
+      ctx.beginPath();
+      ctx.arc(0, -26, 10, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(-12, -18);
+      ctx.quadraticCurveTo(-32, -32, -26, -12);
+      ctx.moveTo(12, -18);
+      ctx.quadraticCurveTo(32, -32, 26, -12);
+      ctx.stroke();
+
+      ctx.font = 'bold 16px "Noto Serif Devanagari"';
+      ctx.textAlign = 'center';
+      ctx.fillText('卐', 0, 16);
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * TEXTURE 1: OUTER JACKET FRONT COVER (Photo 3: 1000030710.jpg)
+     * Features: Ivory floral paper, top-right & bottom-left watercolor roses,
+     * silver/pewter Lord Ganesha mandala on left, vertical metallic pill badge on right.
+     * ============================================================================
+     */
+    function createOuterJacketFrontTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1466;
+      const ctx = canvas.getContext('2d');
+
+      paintIvoryFloralPaper(ctx, canvas.width, canvas.height, {
+        hasBorder: true,
+        topRightFlowers: true,
+        bottomLeftFlowers: true
+      });
+
+      // Left Ganesha Medallion
+      drawGaneshaMedallion(ctx, 640, 750, 215, '#7c8084', '#4d5054');
+
+      // Right Vertical Metallic Capsule / Die-cut Window Frame (as seen in Photo 3)
+      ctx.save();
+      const pillX = 1430;
+      const pillY = 740;
+      const pillW = 110;
+      const pillH = 440;
+
+      // Ornate filigree wings around the vertical pill
+      ctx.strokeStyle = '#7c8084';
+      ctx.lineWidth = 3.5;
+      for (let side of [-1, 1]) {
+        for (let row = -2; row <= 2; row++) {
+          ctx.beginPath();
+          ctx.ellipse(pillX + side * 86, pillY + row * 68, 34, 18, side * 0.25, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Metallic Silver Capsule Border
+      const pillGrad = ctx.createLinearGradient(pillX - 60, pillY - 220, pillX + 60, pillY + 220);
+      pillGrad.addColorStop(0, '#c4c7ca');
+      pillGrad.addColorStop(0.5, '#7e8286');
+      pillGrad.addColorStop(1, '#b5b8bc');
+
+      ctx.fillStyle = '#e5dfd1';
+      ctx.strokeStyle = pillGrad;
+      ctx.lineWidth = 10;
+
+      ctx.beginPath();
+      ctx.roundRect(pillX - pillW / 2, pillY - pillH / 2, pillW, pillH, 55);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#5a5e62';
+      ctx.beginPath();
+      ctx.roundRect(pillX - pillW / 2 + 14, pillY - pillH / 2 + 14, pillW - 28, pillH - 28, 42);
+      ctx.stroke();
+
+      // Subtle vertical monogram inside capsule
+      ctx.save();
+      ctx.translate(pillX, pillY);
+      ctx.fillStyle = '#5b1c1a';
+      ctx.font = 'bold 42px "Cinzel Decorative", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('G', 0, -55);
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillText('संग', 0, 8);
+      ctx.font = 'bold 42px "Cinzel Decorative", serif';
+      ctx.fillText('S', 0, 75);
+      ctx.restore();
+
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    /**
+     * ============================================================================
+     * TEXTURE 2: OUTER JACKET BACK COVER (Photo 2 & 4: 1000030709 / 1000030714)
+     * Features: Clean embossed ivory floral leaf paper + subtle printer mark RS-4038
+     * ============================================================================
+     */
+    function createOuterJacketBackTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1466;
+      const ctx = canvas.getContext('2d');
+
+      paintIvoryFloralPaper(ctx, canvas.width, canvas.height, {
+        hasBorder: false,
+        topRightFlowers: false,
+        bottomLeftFlowers: false,
+        watermarkDensity: 1.15
+      });
+
+      // Subtle fold crease line & border emboss
+      ctx.strokeStyle = 'rgba(130, 115, 95, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(45, 45, canvas.width - 90, canvas.height - 90);
+
+      // Authentic small emblem on bottom-right matching physical back cover
+      ctx.save();
+      ctx.fillStyle = '#a83c32';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('AT  RS-4038', canvas.width - 130, canvas.height - 110);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    /**
+     * ============================================================================
+     * TEXTURE 3: INNER CARD INSERT COVER (Photo 1: 1000030708.jpg)
+     * 100% Verbatim Hindi Text, Names, Dates, Addresses & Phone Numbers!
+     * ============================================================================
+     */
+    function createInnerInsertCoverTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1466;
+      const ctx = canvas.getContext('2d');
+
+      paintIvoryFloralPaper(ctx, canvas.width, canvas.height, {
+        hasBorder: true,
+        topRightFlowers: true,
+        bottomLeftFlowers: false
+      });
+
+      // Left Column: Welcome message, Shri Nimantran, Ganesha Medallion, Couple Names
+      ctx.save();
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.textAlign = 'left';
+
+      // Top Left: सिकरवार परिवार आपका हार्दिक स्वागत करता है
+      ctx.font = 'bold 42px "Noto Serif Devanagari", serif';
+      ctx.fillText('सिकरवार परिवार', 175, 225);
+      ctx.fillText('आपका हार्दिक', 175, 282);
+      ctx.fillText('स्वागत करता है', 175, 339);
+
+      // Monogram "G S"
+      ctx.font = 'italic bold 74px "Cinzel Decorative", serif';
+      ctx.fillStyle = '#6c2421';
+      ctx.fillText('G', 560, 260);
+      ctx.fillText('S', 630, 315);
+
+      // "श्री निमंत्रण"
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 64px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('श्री निमंत्रण', 175, 515);
+
+      // Ganesha Medallion
+      drawGaneshaMedallion(ctx, 595, 675, 195, '#6b6e72', '#441312');
+
+      // Bottom Left: गौरव संग शिखा (प्रगति)
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 54px "Noto Serif Devanagari", serif';
+      ctx.fillText('गौरव', 225, 1140);
+
+      // Decorative "संग" badge
+      ctx.fillStyle = '#732421';
+      ctx.beginPath();
+      ctx.roundRect(225, 1168, 125, 48, 12);
+      ctx.fill();
+      ctx.fillStyle = '#f5efe2';
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('संग', 287, 1202);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 54px "Noto Serif Devanagari", serif';
+      ctx.fillText('शिखा', 225, 1275);
+      ctx.font = 'bold 40px "Noto Serif Devanagari", serif';
+      ctx.fillText('(प्रगति)', 230, 1328);
+      ctx.restore();
+
+      // Center Section: प्रीतिभोज & शुभ विवाह
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = COLORS.maroonPrimary;
+
+      // प्रीतिभोज
+      ctx.font = 'bold 52px "Noto Serif Devanagari", serif';
+      ctx.fillText('प्रीतिभोज', 1055, 425);
+
+      // Decorative date underline bar
+      ctx.strokeStyle = COLORS.maroonPrimary;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(860, 445);
+      ctx.lineTo(1250, 445);
+      ctx.moveTo(860, 502);
+      ctx.lineTo(1250, 502);
+      ctx.stroke();
+
+      ctx.font = 'bold 36px "Noto Serif Devanagari", serif';
+      ctx.fillText('शुक्रवार, 11 दिसम्बर 2026', 1055, 486);
+
+      // शुभ विवाह (Grand Calligraphy Title)
+      ctx.font = 'bold 92px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('शुभ विवाह', 1055, 1085);
+
+      ctx.beginPath();
+      ctx.moveTo(850, 1110);
+      ctx.lineTo(1260, 1110);
+      ctx.moveTo(850, 1168);
+      ctx.lineTo(1260, 1168);
+      ctx.stroke();
+
+      ctx.font = 'bold 36px "Noto Serif Devanagari", serif';
+      ctx.fillText('शुक्रवार, 11 दिसम्बर 2026', 1055, 1152);
+      ctx.restore();
+
+      // Right Section: सेवा में, श्रीमान् & सस्नेह निमंत्रक
+      ctx.save();
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.textAlign = 'left';
+
+      ctx.font = 'bold 38px "Noto Serif Devanagari", serif';
+      ctx.fillText('सेवा में,', 1340, 365);
+      ctx.fillText('श्रीमान्', 1340, 435);
+
+      // Dotted/Solid guest name lines
+      ctx.strokeStyle = '#6b4c3b';
+      ctx.lineWidth = 2.5;
+      for (let lineIdx = 0; lineIdx < 3; lineIdx++) {
+        const ly = 442 + lineIdx * 115;
+        ctx.beginPath();
+        ctx.moveTo(lineIdx === 0 ? 1475 : 1340, ly);
+        ctx.lineTo(1880, ly);
+        ctx.stroke();
+      }
+
+      // सस्नेह निमंत्रक (Exact Names, Address, and Mobile Numbers)
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+      ctx.fillText('सस्नेह निमंत्रक :', 1340, 860);
+
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 42px "Noto Serif Devanagari", serif';
+      ctx.fillText('ठा. गजसिंह सिकरवार', 1340, 922);
+
+      ctx.font = 'bold 40px "Noto Serif Devanagari", serif';
+      ctx.fillText('वीरेन्द्र सिंह सिकरवार', 1340, 982);
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.fillText('(बसिगवां बुजुर्ग वाले)', 1340, 1028);
+
+      ctx.font = 'bold 31px "Noto Serif Devanagari", serif';
+      ctx.fillText('नि. : म.नं.3, मनु विहार, देहतोरा, आगरा', 1340, 1088);
+
+      ctx.font = 'bold 31px "Noto Serif Devanagari", serif';
+      ctx.fillText('मो. : 8866514228, 7310732194', 1340, 1144);
+      ctx.fillText('       9897638023', 1340, 1194);
+
+      // Small printer line on far right edge (matching physical card)
+      ctx.save();
+      ctx.translate(1905, 815);
+      ctx.rotate(-Math.PI / 2);
+      ctx.font = '600 22px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = '#5a4d41';
+      ctx.fillText('वर्मा कम्प्यूटर्स, जगनेर  8923529181', 0, 0);
+      ctx.restore();
+
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    /**
+     * ============================================================================
+     * TEXTURE 4: INNER PAGE 1 (Photo 5: 1000030712.jpg — माँगलिक कार्यक्रम)
+     * 100% Verbatim Hindi Schedule, Venue, Bal Akanksha & Notes!
+     * ============================================================================
+     */
+    function createInnerLeftPageTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1466;
+      const ctx = canvas.getContext('2d');
+
+      paintIvoryFloralPaper(ctx, canvas.width, canvas.height, {
+        hasBorder: true,
+        topRightFlowers: false,
+        bottomLeftFlowers: true
+      });
+
+      drawCornerOrnament(ctx, canvas.width - 130, 130, Math.PI / 2, COLORS.maroonPrimary);
+      drawCornerOrnament(ctx, canvas.width - 130, canvas.height - 130, Math.PI, COLORS.maroonPrimary);
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = COLORS.maroonPrimary;
+
+      // Top Invocation
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.fillText('!! श्री गणेशाय नमः !!', canvas.width / 2, 185);
+
+      drawKalashMotif(ctx, 320, 215, COLORS.maroonPrimary);
+      drawKalashMotif(ctx, canvas.width - 320, 215, COLORS.maroonPrimary);
+
+      ctx.font = '600 32px "Noto Serif Devanagari", serif';
+      ctx.fillText('॥ रिद्धि सिद्धि गणेशजी, सियासहित रघुराज ।', canvas.width / 2, 238);
+      ctx.fillText('उमा सहित शिव आइये, पूरण हो सब काजा ॥', canvas.width / 2, 284);
+
+      // Section Heading: माँगलिक कार्यक्रम
+      ctx.font = 'bold 64px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('माँगलिक कार्यक्रम', canvas.width / 2, 375);
+
+      // Decorative underline under heading
+      ctx.strokeStyle = COLORS.goldAntique;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(740, 395);
+      ctx.lineTo(1308, 395);
+      ctx.stroke();
+
+      // 4 Program Rows (Exact Dates & Timings)
+      const events = [
+        { name: 'लग्न एवं टीका', date: 'शुक्रवार, 11 दिसम्बर 2026', time: 'दोपहर' },
+        { name: 'प्रीतिभोज', date: 'शुक्रवार, 11 दिसम्बर 2026', time: 'सायं 04 बजे से' },
+        { name: 'बारात प्रस्थान', date: 'शुक्रवार, 11 दिसम्बर 2026', time: 'सायं 06 बजे' },
+        { name: 'वधू आगमन', date: 'शनिवार, 12 दिसम्बर 2026', time: 'प्रातः बेला' }
+      ];
+
+      events.forEach((ev, idx) => {
+        const y = 475 + idx * 96;
+
+        // Left Event Name
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 38px "Noto Serif Devanagari", serif';
+        ctx.fillStyle = COLORS.maroonPrimary;
+        ctx.fillText(ev.name, 220, y);
+
+        // Center Date with decorative top/bottom lines
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 36px "Noto Serif Devanagari", serif';
+        ctx.fillText(ev.date, 990, y);
+
+        ctx.strokeStyle = '#7c4c3e';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(775, y - 36);
+        ctx.lineTo(1205, y - 36);
+        ctx.moveTo(775, y + 14);
+        ctx.lineTo(1205, y + 14);
+        ctx.stroke();
+
+        // Dotted connector lines
+        ctx.setLineDash([5, 7]);
+        ctx.beginPath();
+        ctx.moveTo(515, y - 10);
+        ctx.lineTo(755, y - 10);
+        ctx.moveTo(1225, y - 10);
+        ctx.lineTo(1530, y - 10);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Right Timing
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 36px "Noto Serif Devanagari", serif';
+        ctx.fillText(ev.time, 1820, y);
+      });
+
+      // Venue Box: विवाह एवं प्रीतिभोज स्थल
+      const boxX = 390;
+      const boxY = 855;
+      const boxW = 1268;
+      const boxH = 225;
+
+      ctx.strokeStyle = COLORS.maroonPrimary;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(boxX + 12, boxY + 12, boxW - 24, boxH - 24);
+
+      // Corner dots on venue box
+      [[boxX, boxY], [boxX + boxW, boxY], [boxX, boxY + boxH], [boxX + boxW, boxY + boxH]].forEach(([dx, dy]) => {
+        ctx.beginPath();
+        ctx.arc(dx, dy, 9, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.maroonPrimary;
+        ctx.fill();
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+      ctx.fillText('विवाह एवं प्रीतिभोज स्थल :', canvas.width / 2, 912);
+
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 54px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('फ्रेण्ड्स गार्डन', canvas.width / 2, 982);
+
+      ctx.font = 'bold 38px "Noto Serif Devanagari", serif';
+      ctx.fillText('बोदला रोड, कलवारी चौराहा, आगरा', canvas.width / 2, 1044);
+
+      // बाल आकांक्षा
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.fillText(': बाल आकांक्षा :', canvas.width / 2, 1132);
+      ctx.font = '600 30px "Noto Serif Devanagari", serif';
+      ctx.fillText('सर्दी की ऋतु है मौसम खुशगवार है, हमारे भैया जी की शादी में आपका इन्तजार है..', canvas.width / 2, 1176);
+      ctx.font = 'bold 33px "Noto Serif Devanagari", serif';
+      ctx.fillText('नव्या, चंचल, रिया', canvas.width / 2, 1220);
+
+      // Bottom Notes
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillText('नोट:- बारात हमारे निवास स्थान से सायं 06 बजे फ्रेण्ड्स गार्डन, कलवारी चौराहा, आगरा के लिये प्रस्थान करेगी।', canvas.width / 2, 1282);
+      ctx.fillText('नोट:- कृपया इस मंगल पत्रिका को ही व्यक्तिगत बुलावे की मान्यता प्रदान करें।', canvas.width / 2, 1326);
+
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    /**
+     * ============================================================================
+     * TEXTURE 5: INNER PAGE 2 (Photo 6: 1000030713.jpg — मुख्य निमंत्रण / परिणयोत्सव)
+     * 100% Verbatim Shloka, Bride & Groom Details, Nanihal Paksh, Swagatotsuk,
+     * Vineet & Darshanabhilashi!
+     * ============================================================================
+     */
+    function createInnerRightPageTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 2048;
+      canvas.height = 1466;
+      const ctx = canvas.getContext('2d');
+
+      paintIvoryFloralPaper(ctx, canvas.width, canvas.height, {
+        hasBorder: true,
+        topRightFlowers: true,
+        bottomLeftFlowers: false
+      });
+
+      drawCornerOrnament(ctx, 130, 130, 0, COLORS.maroonPrimary);
+      drawCornerOrnament(ctx, 130, canvas.height - 130, -Math.PI / 2, COLORS.maroonPrimary);
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = COLORS.maroonPrimary;
+
+      // Top Invocation & Shloka
+      ctx.font = 'bold 30px "Noto Serif Devanagari", serif';
+      ctx.fillText('!! श्री गणेशाय नमः !!', 920, 178);
+
+      drawKalashMotif(ctx, 330, 205, COLORS.maroonPrimary);
+
+      ctx.font = '600 30px "Noto Serif Devanagari", serif';
+      ctx.fillText('वक्रतुण्ड महाकायः सूर्य कोटि समप्रभः ।', 920, 224);
+      ctx.fillText('निर्विघ्नं कुरुमे देवः सर्वः कार्येषु सर्वदाः ॥', 920, 266);
+
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.fillText('स्नेही स्वजन,', 240, 325);
+
+      ctx.textAlign = 'center';
+      ctx.font = '600 31px "Noto Serif Devanagari", serif';
+      ctx.fillText('परमपिता परमात्मा की असीम अनुकम्पा एवं पूर्वजों के आशीर्वाद से', 920, 368);
+
+      // Groom Details: चि. गौरव
+      ctx.font = 'bold 54px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('चि. गौरव', 920, 442);
+
+      ctx.font = 'bold 30px "Noto Serif Devanagari", serif';
+      ctx.fillText('सुपौत्र : ठा. श्री गज सिंह सिकरवार', 920, 488);
+      ctx.fillText('सुपुत्र : स्व. श्री दिनेश सिंह सिकरवार', 920, 528);
+      ctx.fillText('निवासी : म.नं.3, मनु विहार, देहतोरा, आगरा', 920, 568);
+
+      // Decorative "संग" Emblem
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.beginPath();
+      ctx.roundRect(855, 594, 130, 48, 24);
+      ctx.fill();
+      ctx.fillStyle = '#f5efe2';
+      ctx.font = 'bold 32px "Noto Serif Devanagari", serif';
+      ctx.fillText('संग', 920, 628);
+
+      // Bride Details: सौ.कां. शिखा (प्रगति)
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.font = 'bold 52px "Rozha One", "Noto Serif Devanagari", serif';
+      ctx.fillText('सौ.कां. शिखा (प्रगति)', 920, 704);
+
+      ctx.font = 'bold 30px "Noto Serif Devanagari", serif';
+      ctx.fillText('सुपौत्री : स्व. ठा. श्री नरेन्द्र सिंह तोमर', 920, 750);
+      ctx.fillText('सुपुत्री : ठा. श्री सत्यपाल सिंह तोमर', 920, 790);
+      ctx.fillText('निवासी : श्यामपुर, अम्बाह (मुरैना)', 920, 830);
+
+      // मंगल परिणयोत्सव
+      ctx.font = 'bold 40px "Noto Serif Devanagari", serif';
+      ctx.fillText('!! के मंगल परिणयोत्सव !!', 920, 892);
+
+      ctx.font = '600 29px "Noto Serif Devanagari", serif';
+      ctx.fillText('की मधुर बेला के पावन अवसर पर पधार कर वर-वधू को अपना', 920, 938);
+      ctx.fillText('आशीर्वाद प्रदान कर हमें अनुग्रहीत करें।', 920, 976);
+
+      // Bottom Family Columns (Exact Names from Photo 6)
+      ctx.textAlign = 'left';
+
+      // Column 1: ननिहाल पक्ष
+      const col1X = 185;
+      let col1Y = 1045;
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.fillText('ननिहाल पक्ष :', col1X, col1Y);
+
+      ctx.font = '600 24px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonPrimary;
+      const nanihalLines = [
+        'श्रीमती विमला देवी परमार',
+        'हेमलता-मुकेश सिंह परमार',
+        'गुडिया-धीरेन्द्र सिंह परमार (ठेकेदार)',
+        'नीरज-सतेन्द्र सिंह परमार',
+        'नीशू-सोनवीर सिंह परमार',
+        'कान्हा परमार'
+      ];
+      nanihalLines.forEach((line, i) => {
+        ctx.fillText(line, col1X, col1Y + 36 + i * 33);
+      });
+
+      // Column 2: स्वागतोत्सुक & विनीत
+      const col2X = 760;
+      let col2Y = 1045;
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.fillText('स्वागतोत्सुक :', col2X, col2Y);
+
+      ctx.font = '600 24px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonPrimary;
+      ctx.fillText('गायत्री देवी-शिव सिंह चौहान', col2X, col2Y + 35);
+      ctx.fillText('रचना देवी-सत्यपाल सिंह तोमर', col2X, col2Y + 68);
+
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.fillText('विनीत :', col2X, col2Y + 115);
+
+      ctx.font = '600 24px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonPrimary;
+      const vineetLines = [
+        'ठा. भरत सिंह, ठा. बनवारी सिंह',
+        'डॉ. रनवीर सिंह (R.S. Hospital)',
+        'डॉ. अशोक सिंह, ठा. संजय सिंह',
+        'वीरेन्द्र सिंह, धर्मेन्द्र सिंह'
+      ];
+      vineetLines.forEach((line, i) => {
+        ctx.fillText(line, col2X, col2Y + 148 + i * 32);
+      });
+
+      // Column 3: दर्शनाभिलाषी
+      const col3X = 1365;
+      let col3Y = 930;
+      ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonDark;
+      ctx.fillText('दर्शनाभिलाषी :', col3X, col3Y);
+
+      ctx.font = '600 24px "Noto Serif Devanagari", serif';
+      ctx.fillStyle = COLORS.maroonPrimary;
+      const darshanLines = [
+        'डॉ. अंकित सिंह',
+        'सोनू सिंह',
+        'मौसम, धीरज',
+        'शिवम, सौरव',
+        'मोन्टी, गोल्डी, सचिन',
+        'अजय, विजय, आनन्द',
+        'नैतिक, आरव, अभिमन्यु',
+        'एवं समस्त सिकरवार परिवार'
+      ];
+      darshanLines.forEach((line, i) => {
+        ctx.fillText(line, col3X, col3Y + 36 + i * 34);
+      });
+
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    /**
+     * ============================================================================
+     * BUILD 3D SCENE, LIGHTING, AND ARTICULATED MULTI-HINGE WEDDING CARD
+     * ============================================================================
+     */
+    function init3DScene() {
+      const container = document.getElementById('canvas-container');
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x1e0908, 0.045);
+
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.15, 6.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      // OrbitControls for full 360-degree rotation (front, back, top, bottom, sides) & pinch/wheel zoom
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.rotateSpeed = 0.85;
+      controls.zoomSpeed = 0.9;
+      controls.panSpeed = 0.6;
+      controls.minDistance = 2.6;
+      controls.maxDistance = 11.5;
+      controls.enablePan = true;
+
+      // Cancel camera auto-lerp if user manually grabs the card
+      controls.addEventListener('start', () => {
+        isCameraLerping = false;
+      });
+
+      // Warm Royal Studio Lighting
+      const ambientLight = new THREE.AmbientLight(0xfff4df, 0.88);
+      scene.add(ambientLight);
+
+      const mainKeyLight = new THREE.DirectionalLight(0xfff1d6, 0.95);
+      mainKeyLight.position.set(3.5, 5.5, 6.0);
+      mainKeyLight.castShadow = true;
+      mainKeyLight.shadow.mapSize.width = 1024;
+      mainKeyLight.shadow.mapSize.height = 1024;
+      scene.add(mainKeyLight);
+
+      const warmRimLight = new THREE.DirectionalLight(0xffcf75, 0.55);
+      warmRimLight.position.set(-4.5, -2.5, -5.0);
+      scene.add(warmRimLight);
+
+      const backFillLight = new THREE.DirectionalLight(0xfff6e5, 0.65);
+      backFillLight.position.set(0, 2.0, -6.5);
+      scene.add(backFillLight);
+
+      // Generate High-Resolution Textures
+      const texOuterFront = createOuterJacketFrontTexture();
+      const texOuterBack = createOuterJacketBackTexture();
+      const texInnerCover = createInnerInsertCoverTexture();
+      const texInnerLeft = createInnerLeftPageTexture();
+      const texInnerRight = createInnerRightPageTexture();
+
+      // Shared Paper Edge Material
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: 0xd9ccb4,
+        roughness: 0.7,
+        metalness: 0.05
+      });
+
+      // Root Group for the entire 3D Wedding Card
+      cardRoot = new THREE.Group();
+      scene.add(cardRoot);
+
+      // ------------------------------------------------------------------------
+      // PART A: OUTER JACKET BACK PANEL (Base of the Jacket)
+      // ------------------------------------------------------------------------
+      const jacketBackMaterials = [
+        edgeMat, // +X
+        edgeMat, // -X
+        edgeMat, // +Y
+        edgeMat, // -Y
+        new THREE.MeshStandardMaterial({ map: texOuterBack, roughness: 0.55, metalness: 0.06 }), // +Z (Inside of Jacket Back)
+        new THREE.MeshStandardMaterial({ map: texOuterBack, roughness: 0.52, metalness: 0.08 })  // -Z (Exterior Back Cover)
+      ];
+      const jacketBackGeo = new THREE.BoxGeometry(CARD_W, CARD_H, CARD_THICK);
+      jacketBaseMesh = new THREE.Mesh(jacketBackGeo, jacketBackMaterials);
+      jacketBaseMesh.position.set(0, 0, -CARD_THICK * 1.5);
+      jacketBaseMesh.castShadow = true;
+      jacketBaseMesh.receiveShadow = true;
+      cardRoot.add(jacketBaseMesh);
+
+      // ------------------------------------------------------------------------
+      // PART B: OUTER JACKET FRONT FLAP (Hinged on the Left Spine: x = -CARD_W/2)
+      // ------------------------------------------------------------------------
+      jacketFlapPivot = new THREE.Group();
+      jacketFlapPivot.position.set(-CARD_W / 2, 0, CARD_THICK * 1.6);
+      cardRoot.add(jacketFlapPivot);
+
+      const jacketFrontMaterials = [
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        new THREE.MeshStandardMaterial({ map: texOuterFront, roughness: 0.45, metalness: 0.14 }), // +Z (Exterior Front Cover with Ganesha & Foil)
+        new THREE.MeshStandardMaterial({ map: texOuterBack, roughness: 0.6, metalness: 0.05 })   // -Z (Inside of Front Flap)
+      ];
+      const jacketFrontGeo = new THREE.BoxGeometry(CARD_W, CARD_H, CARD_THICK);
+      const jacketFrontMesh = new THREE.Mesh(jacketFrontGeo, jacketFrontMaterials);
+      jacketFrontMesh.position.set(CARD_W / 2, 0, 0);
+      jacketFrontMesh.castShadow = true;
+      jacketFrontMesh.receiveShadow = true;
+      jacketFlapPivot.add(jacketFrontMesh);
+
+      // ------------------------------------------------------------------------
+      // PART C: INNER BI-FOLD CARD INSERT (Sandwiched inside Jacket)
+      // ------------------------------------------------------------------------
+      const INNER_W = CARD_W * 0.965;
+      const INNER_H = CARD_H * 0.96;
+
+      innerCardPivot = new THREE.Group();
+      innerCardPivot.position.set(0, 0, 0);
+      cardRoot.add(innerCardPivot);
+
+      // C1. Inner Card Bottom/Right Base Leaf (Front = Inner Right Page "परिणयोत्सव", Back = Ivory Back)
+      const innerBaseMaterials = [
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        new THREE.MeshStandardMaterial({ map: texInnerRight, roughness: 0.5, metalness: 0.04 }), // +Z (Inner Right Page)
+        new THREE.MeshStandardMaterial({ map: texOuterBack, roughness: 0.55, metalness: 0.04 })   // -Z (Back of Inner Insert)
+      ];
+      const innerLeafGeo = new THREE.BoxGeometry(INNER_W, INNER_H, CARD_THICK * 0.85);
+      innerBackLeafMesh = new THREE.Mesh(innerLeafGeo, innerBaseMaterials);
+      innerBackLeafMesh.position.set(0, 0, -CARD_THICK * 0.45);
+      innerBackLeafMesh.castShadow = true;
+      innerBackLeafMesh.receiveShadow = true;
+      innerCardPivot.add(innerBackLeafMesh);
+
+      // C2. Inner Card Top/Left Hinged Leaf (Hinged at Left Spine: x = -INNER_W/2)
+      // Front (+Z when closed) = "श्री निमंत्रण" Insert Cover
+      // Back (-Z when closed, becomes +Z Left Page when opened 180°) = "माँगलिक कार्यक्रम"
+      innerFrontLeafPivot = new THREE.Group();
+      innerFrontLeafPivot.position.set(-INNER_W / 2, 0, CARD_THICK * 0.45);
+      innerCardPivot.add(innerFrontLeafPivot);
+
+      const innerTopMaterials = [
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        edgeMat,
+        new THREE.MeshStandardMaterial({ map: texInnerCover, roughness: 0.48, metalness: 0.08 }), // +Z (श्री निमंत्रण Cover)
+        new THREE.MeshStandardMaterial({ map: texInnerLeft, roughness: 0.5, metalness: 0.04 })   // -Z (माँगलिक कार्यक्रम Left Page)
+      ];
+      const innerFrontMesh = new THREE.Mesh(innerLeafGeo, innerTopMaterials);
+      innerFrontMesh.position.set(INNER_W / 2, 0, 0);
+      innerFrontMesh.castShadow = true;
+      innerFrontMesh.receiveShadow = true;
+      innerFrontLeafPivot.add(innerFrontMesh);
+
+      // ------------------------------------------------------------------------
+      // FLOATING ROYAL GOLDEN DUST / PETAL PARTICLES IN STUDIO BACKGROUND
+      // ------------------------------------------------------------------------
+      const particleCount = 160;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 14;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xf7d881,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.72
+      });
+      goldParticles = new THREE.Points(particleGeo, particleMat);
+      scene.add(goldParticles);
+
+      // Event Listeners
+      window.addEventListener('resize', onWindowResize);
+      renderer.domElement.addEventListener('pointerdown', onPointerDown);
+      renderer.domElement.addEventListener('pointerup', onPointerUp);
+
+      // Hide loader smoothly once textures & 3D scene are ready
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 500);
+      }, 350);
+    }
+
+    /**
+     * Set Card Stage (0: Closed Cover, 1: Jacket Open / Shri Nimantran, 2: Inner Pages Open)
+     */
+    function setCardStage(stage) {
+      currentStage = stage;
+
+      // Update UI Pills & Main Button Text
+      for (let i = 0; i < 3; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        if (i === stage) {
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-[#d8b25c] text-[#2a0c0a] font-bold transition';
+        } else {
+          pill.className = 'px-2.5 py-0.5 rounded-full hover:bg-white/10 transition text-[#f5e3b5]';
+        }
+      }
+
+      const btnText = document.getElementById('btn-next-text');
+      const btnIcon = document.getElementById('btn-next-icon');
+      const stageHint = document.getElementById('stage-hint');
+
+      if (stage === 0) {
+        // Closed Jacket
+        targetFlapAngle = 0;
+        targetInnerLiftZ = 0;
+        targetInnerOpenAngle = 0;
+
+        targetCamPos.set(0, 0.15, 6.2);
+        targetControlsTarget.set(0, 0, 0);
+        isCameraLerping = true;
+
+        btnIcon.textContent = '✨';
+        btnText.textContent = 'कार्ड खोलें (Open Card)';
+        stageHint.textContent = '360° घुमाने के लिए ड्रैग करें • कार्ड खोलने के लिए टैप करें';
+      } else if (stage === 1) {
+        // Outer Jacket Flap swings open to the left (-165 deg), revealing Inner Cover ("श्री निमंत्रण")
+        targetFlapAngle = -Math.PI * 0.92;
+        targetInnerLiftZ = 0.08;
+        targetInnerOpenAngle = 0;
+
+        targetCamPos.set(-0.35, 0.1, 6.3);
+        targetControlsTarget.set(-0.2, 0, 0);
+        isCameraLerping = true;
+
+        btnIcon.textContent = '📖';
+        btnText.textContent = 'अंदर के पेज खोलें (Read Inside)';
+        stageHint.textContent = 'श्री निमंत्रण कवर • अगला पेज देखने के लिए टैप करें';
+      } else if (stage === 2) {
+        // Outer Flap tucked back (-175 deg) & Inner Bi-Fold opens flat (176 deg) showing Left & Right pages side-by-side!
+        targetFlapAngle = -Math.PI * 0.97;
+        targetInnerLiftZ = 0.14;
+        targetInnerOpenAngle = -Math.PI * 0.97;
+
+        // Pull camera slightly back & shift left so both open inner pages are centered cleanly
+        targetCamPos.set(-2.1, 0.05, 8.6);
+        targetControlsTarget.set(-2.1, 0, 0);
+        isCameraLerping = true;
+
+        btnIcon.textContent = '🔒';
+        btnText.textContent = 'कार्ड बंद करें (Close Card)';
+        stageHint.textContent = 'माँगलिक कार्यक्रम (बाएँ) एवं परिणयोत्सव (दाएँ) • ज़ूम करके पढ़ें';
+      }
+    }
+
+    function cycleCardStage() {
+      const next = (currentStage + 1) % 3;
+      setCardStage(next);
+    }
+
+    function resetCameraView() {
+      if (currentStage === 2) {
+        targetCamPos.set(-2.1, 0.05, 8.6);
+        targetControlsTarget.set(-2.1, 0, 0);
+      } else {
+        targetCamPos.set(0, 0.15, 6.2);
+        targetControlsTarget.set(0, 0, 0);
+      }
+      isCameraLerping = true;
+    }
+
+    function onPointerDown(e) {
+      pointerDownPos.x = e.clientX;
+      pointerDownPos.y = e.clientY;
+    }
+
+    function onPointerUp(e) {
+      // Only trigger tap-to-open if pointer didn't drag (dist < 6px)
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const intersects = raycaster.intersectObjects(cardRoot.children, true);
+      if (intersects.length > 0) {
+        cycleCardStage();
+      }
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function toggleReadModal(show) {
+      const modal = document.getElementById('read-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2600);
+    }
+
+    function shareCard() {
+      const shareData = {
+        title: 'शुभ विवाह निमंत्रण — चि. गौरव संग सौ.कां. शिखा (प्रगति)',
+        text: '॥ श्री गणेशाय नमः ॥ शुक्रवार, 11 दिसम्बर 2026 को चि. गौरव एवं सौ.कां. शिखा (प्रगति) के शुभ विवाह में आप सपरिवार सादर आमंत्रित हैं। स्थल: फ्रेण्ड्स गार्डन, आगरा।',
+        url: window.location.href
+      };
+
+      if (navigator.share && window.location.protocol.startsWith('http')) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        // Fallback clipboard copy using document.execCommand
+        const tempInput = document.createElement('textarea');
+        tempInput.value = `${shareData.title}\n${shareData.text}\n${shareData.url}`;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('निमंत्रण संदेश और लिंक कॉपी हो गया है!');
+        } catch (err) {
+          showToast('लिंक शेयर करने के लिए तैयार है!');
+        }
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    /**
+     * Main 60FPS Render & Animation Loop
+     */
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const time = performance.now() * 0.001;
+
+      // Smoothly interpolate card hinge angles
+      currentFlapAngle += (targetFlapAngle - currentFlapAngle) * 0.085;
+      currentInnerLiftZ += (targetInnerLiftZ - currentInnerLiftZ) * 0.085;
+      currentInnerOpenAngle += (targetInnerOpenAngle - currentInnerOpenAngle) * 0.085;
+
+      if (jacketFlapPivot) {
+        jacketFlapPivot.rotation.y = currentFlapAngle;
+      }
+      if (innerCardPivot) {
+        innerCardPivot.position.z = currentInnerLiftZ;
+      }
+      if (innerFrontLeafPivot) {
+        innerFrontLeafPivot.rotation.y = currentInnerOpenAngle;
+      }
+
+      // Gentle royal floating breathing motion
+      if (cardRoot) {
+        cardRoot.position.y = Math.sin(time * 1.4) * 0.04;
+      }
+
+      // Slowly drift golden dust particles
+      if (goldParticles) {
+        goldParticles.rotation.y = time * 0.04;
+        goldParticles.position.y = Math.sin(time * 0.6) * 0.15;
+      }
+
+      // Smooth camera transition when switching stages or resetting view
+      if (isCameraLerping) {
+        camera.position.lerp(targetCamPos, 0.075);
+        controls.target.lerp(targetControlsTarget, 0.075);
+        if (camera.position.distanceTo(targetCamPos) < 0.03) {
+          isCameraLerping = false;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.onload = function () {
+      init3DScene();
+      animate();
+    };
+  </script>
 </body>
 </html>
+```
